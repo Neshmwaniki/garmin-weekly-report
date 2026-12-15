@@ -2922,13 +2922,30 @@
   "hrv_status": "BALANCED",
   "intensity": 0,
   "rem_s": 2340,
+  "resp": 12.0,
   "rhr": 43,
+  "sleep_hr": 52.0,
   "sleep_s": 22140,
   "sleep_score": 61,
-  "steps": 146,
-  "stress": 11
+  "sleep_start_local": 1797208203000,
+  "steps": 6951,
+  "stress": 33
  },
  "2026-12-15": {
-  "hrv": 93
+  "awake_s": 3900,
+  "bb_high": 95,
+  "deep_s": 1680,
+  "hrv": 93,
+  "hrv_status": "BALANCED",
+  "intensity": 0,
+  "rem_s": 2280,
+  "resp": 12.0,
+  "rhr": 45,
+  "sleep_hr": 51.0,
+  "sleep_s": 27540,
+  "sleep_score": 65,
+  "sleep_start_local": 1797289352000,
+  "steps": 468,
+  "stress": 17
  }
 }
