@@ -1,4 +1,20 @@
 {
- "by_date": {},
- "seen": []
+ "by_date": {
+  "2026-12-15": {
+   "cause": "not_sure",
+   "context": [
+    "nothing"
+   ],
+   "feel": "fine",
+   "received": "2026-12-15T13:20Z",
+   "sleep": "fine",
+   "symptoms": [
+    "cough"
+   ]
+  }
+ },
+ "seen": [
+  "<CAOvHNRqjeTvBNGR9r9RfKv1j_mftN_SeExZ8K7n1ZXtzydGrug@mail.gmail.com>",
+  "<CAOvHNRpS6W99ZX9cCf-NXHz9MhJO2wz3X1mbEGtyfm2MCytvzQ@mail.gmail.com>"
+ ]
 }
