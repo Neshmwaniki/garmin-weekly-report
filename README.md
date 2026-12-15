@@ -37,7 +37,56 @@ In your repo: **Settings → Secrets and variables → Actions → New repositor
 - Go to **Actions** tab → **Garmin Weekly Report** → **Run workflow**. This triggers it manually so you don't have to wait until Sunday.
 - Check your inbox in ~1–2 minutes. Also check the Actions log if anything fails.
 
-After that, it runs automatically every Sunday at 19:00 EAT (16:00 UTC).
+After that, it runs automatically every Sunday evening (see "On-time delivery" below for exact-time delivery).
+
+## On-time delivery (optional, recommended)
+
+GitHub's own scheduler is best-effort: in Oct–Dec 2026 this workflow's Sunday
+trigger fired anywhere from 2h to 14h late, even though the job itself takes
+about a minute. The workflow now has three off-the-hour backup slots and the
+script skips a week it has already sent, so a late slot can't double-send or
+shift the week. For delivery at 19:00 sharp, have an external scheduler press
+the "Run workflow" button for you (manual/API runs start within seconds):
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → new token,
+   repository access **only** `garmin-weekly-report`, permission
+   **Actions: Read and write**. Copy it.
+2. At https://cron-job.org (free) create a job:
+   - URL: `https://api.github.com/repos/Neshmwaniki/garmin-weekly-report/actions/workflows/weekly-report.yml/dispatches`
+   - Method: `POST`, schedule: Sundays 19:00, time zone Africa/Nairobi
+   - Headers: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`
+   - Body: `{"ref":"main"}`
+3. Use "Test run" once and check the Actions tab.
+
+The cron slots stay in place as a safety net if the external call ever fails.
+
+## Illness watch (daily) and how it learns
+
+`daily_check.py` runs every morning (~08:30 EAT, backup 11:47). It scores last
+night's HRV, resting HR, breathing rate and sleeping HR against **your own**
+previous four weeks (`health_signals.py`) and is **silent unless** the score
+reaches *Early warning* or *Strong signal*. It sends one email when a flag
+opens, one if it escalates, a reminder after 3 days, and an "all clear" after
+3 normal mornings in a row. It also refreshes `data/latest_signal.json`, which
+the dashboard's Illness Watch tab reads live.
+
+Teach it: **Actions → Log health event → Run workflow** (works from the GitHub
+mobile app). Pick what it was (`illness`, `fought_off`, `training_fatigue`,
+`work_stress`, `poor_sleep`, `false_alarm`) and the dates. The thresholds re-fit
+immediately: the early-warning line is placed halfway between your weakest
+real illness warning and the strongest day you said wasn't illness. Labels live
+in `data/health_log.json`, the fitted model in `data/signal_model.json`.
+
+Backtest locally: `python health_signals.py backtest 2026-08-01 2026-12-15`.
+Tests: `python tests/test_health_signals.py`.
+
+It is pattern detection on your own data, not a diagnosis.
+
+## Re-sending or backfilling a week
+
+Actions → Garmin Weekly Report → Run workflow: tick **force** to re-send the
+current week, or fill **week_end** with a Sunday (YYYY-MM-DD) to report that
+specific Mon–Sun week.
 
 ## Using the report with Claude
 

@@ -1,0 +1,35 @@
+{
+ "_how_to": "Add entries with the 'Log health event' workflow (Actions tab) or edit by hand. kind: illness | fought_off | training_fatigue | work_stress | poor_sleep | false_alarm",
+ "episodes": [
+  {
+   "end": "2026-12-11",
+   "kind": "illness",
+   "logged": "2026-12-15",
+   "note": "Flu. Dec 3 HRV dip (72/74 ms) was the real first sign; symptomatic ~Dec 7–10.",
+   "start": "2026-12-03"
+  }
+ ],
+ "flags": [
+  {
+   "end": "2026-10-27",
+   "kind": "training_fatigue",
+   "logged": "2026-12-15",
+   "note": "Day after a 539 intensity-min day (Oct 25).",
+   "start": "2026-10-26"
+  },
+  {
+   "end": "2026-11-06",
+   "kind": "fought_off",
+   "logged": "2026-12-15",
+   "note": "Probably fought something off, or gym/work fatigue — not sure which.",
+   "start": "2026-11-04"
+  },
+  {
+   "end": "2026-11-19",
+   "kind": "fought_off",
+   "logged": "2026-12-15",
+   "note": "Probably fought something off, or gym/work fatigue — not sure which.",
+   "start": "2026-11-18"
+  }
+ ]
+}

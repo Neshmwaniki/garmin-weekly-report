@@ -2,16 +2,40 @@ name: Garmin Weekly Report
 
 on:
   schedule:
-    # 7pm Nairobi (EAT, UTC+3) every Sunday = 16:00 UTC
-    - cron: "0 16 * * 0"
-  workflow_dispatch: {}  # lets you trigger it manually from the Actions tab
+    # GitHub's cron is best-effort: runs can start hours late (this one drifted
+    # from ~2h late in October to 14h late on Dec 13), and top-of-the-hour slots
+    # are the busiest. So: off-the-hour minutes, plus backup slots. The script
+    # reports a fixed Mon–Sun week and skips if that week was already sent, so
+    # whichever slot fires first wins and the others are no-ops.
+    # For on-the-dot 19:00 delivery, also point an external scheduler at the
+    # workflow_dispatch API (README → "On-time delivery"); these slots then act
+    # as the safety net.
+    - cron: "37 16 * * 0"   # Sun 19:37 EAT
+    - cron: "41 19 * * 0"   # Sun 22:41 EAT — backup
+    - cron: "17 3 * * 1"    # Mon 06:17 EAT — last resort
+  workflow_dispatch:        # Actions tab button, or an external scheduler (see README)
+    inputs:
+      force:
+        description: "Re-send even if this week's report already exists"
+        type: boolean
+        default: false
+      week_end:
+        description: "Optional: report a specific week ending on this Sunday (YYYY-MM-DD)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
 
+# Never let two slots run at once (they'd both see "not sent yet").
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -25,6 +49,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run weekly report
+        id: report
         env:
           GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
           GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
@@ -32,13 +57,17 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE: ${{ inputs.force }}
+          WEEK_END: ${{ inputs.week_end }}
         run: python garmin_weekly_report.py
 
       - name: Publish dashboard & save weekly memory
+        if: steps.report.outputs.skipped != 'true'
         run: |
           cp report.html index.html
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html reports/
-          git diff --staged --quiet || git commit -m "chore: weekly report $(date -u +%Y-%m-%d) [skip ci]"
-          git push
+          git add index.html reports/ data/
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: weekly report ${{ steps.report.outputs.week_end }} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

@@ -1,0 +1,61 @@
+name: Log health event
+
+# Teach the illness-watch model. Run from the Actions tab (works in the GitHub
+# mobile app too): pick what happened and when; thresholds re-fit immediately.
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "What was it?"
+        type: choice
+        options:
+          - illness
+          - fought_off
+          - training_fatigue
+          - work_stress
+          - poor_sleep
+          - false_alarm
+      date:
+        description: "First day (YYYY-MM-DD). Blank = today"
+        type: string
+        default: ""
+      end_date:
+        description: "Last day (YYYY-MM-DD). Blank = same day"
+        type: string
+        default: ""
+      note:
+        description: "Optional note (symptoms, context)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: log-health-event
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Log and re-fit thresholds
+        env:
+          KIND: ${{ inputs.kind }}
+          DATE: ${{ inputs.date }}
+          END: ${{ inputs.end_date }}
+          NOTE: ${{ inputs.note }}
+        run: python health_signals.py log --kind "$KIND" --date "$DATE" --end "$END" --note "$NOTE"
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: log health event (${{ inputs.kind }}) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-15",
+ "level": "CLEAR",
+ "score": 0.0,
+ "components": {
+  "hrv": 1.1,
+  "rhr": -1.77
+ },
+ "contrib": {
+  "hrv": 0.0,
+  "rhr": 0.0
+ },
+ "detail": {
+  "hrv": {
+   "today": 93,
+   "baseline": 81.2,
+   "sd": 8.0,
+   "z3": 1.1,
+   "n": 26
+  },
+  "rhr": {
+   "today": null,
+   "baseline": 48.6,
+   "sd": 2.1,
+   "z3": -1.77,
+   "n": 25
+  }
+ },
+ "low_nights": 0,
+ "load_48h": 0,
+ "usual_load_48h": 127,
+ "heavy_load": false,
+ "checked": "2026-12-15",
+ "explain": [
+  "HRV 93 ms vs your normal 81 ms (+12)"
+ ],
+ "strip": [
+  {
+   "date": "2026-11-18",
+   "level": "CLEAR",
+   "score": 2.94
+  },
+  {
+   "date": "2026-11-19",
+   "level": "CLEAR",
+   "score": 2.92
+  },
+  {
+   "date": "2026-11-20",
+   "level": "CLEAR",
+   "score": 2.86
+  },
+  {
+   "date": "2026-11-21",
+   "level": "CLEAR",
+   "score": 1.07
+  },
+  {
+   "date": "2026-11-22",
+   "level": "CLEAR",
+   "score": 0.14
+  },
+  {
+   "date": "2026-11-23",
+   "level": "CLEAR",
+   "score": 0.0
+  },
+  {
+   "date": "2026-11-24",
+   "level": "CLEAR",
+   "score": 0.0
+  },
+  {
+   "date": "2026-11-25",
+   "level": "CLEAR",
+   "score": 0.29
+  },
+  {
+   "date": "2026-11-26",
+   "level": "CLEAR",
+   "score": 0.32
+  },
+  {
+   "date": "2026-11-27",
+   "level": "CLEAR",
+   "score": 0.5
+  },
+  {
+   "date": "2026-11-28",
+   "level": "CLEAR",
+   "score": 0.43
+  },
+  {
+   "date": "2026-11-29",
+   "level": "CLEAR",
+   "score": 0.02
+  },
+  {
+   "date": "2026-11-30",
+   "level": "CLEAR",
+   "score": 0.65
+  },
+  {
+   "date": "2026-12-01",
+   "level": "CLEAR",
+   "score": 1.64
+  },
+  {
+   "date": "2026-12-02",
+   "level": "AMBER",
+   "score": 4.44
+  },
+  {
+   "date": "2026-12-03",
+   "level": "AMBER",
+   "score": 4.22
+  },
+  {
+   "date": "2026-12-04",
+   "level": "CLEAR",
+   "score": 2.73
+  },
+  {
+   "date": "2026-12-05",
+   "level": "CLEAR",
+   "score": 0.84
+  },
+  {
+   "date": "2026-12-06",
+   "level": "CLEAR",
+   "score": 0.04
+  },
+  {
+   "date": "2026-12-07",
+   "level": "AMBER",
+   "score": 4.99
+  },
+  {
+   "date": "2026-12-08",
+   "level": "RED",
+   "score": 8.46
+  },
+  {
+   "date": "2026-12-09",
+   "level": "RED",
+   "score": 8.94
+  },
+  {
+   "date": "2026-12-10",
+   "level": "AMBER",
+   "score": 5.56
+  },
+  {
+   "date": "2026-12-11",
+   "level": "CLEAR",
+   "score": 1.24
+  },
+  {
+   "date": "2026-12-12",
+   "level": "CLEAR",
+   "score": 0.0
+  },
+  {
+   "date": "2026-12-13",
+   "level": "CLEAR",
+   "score": 0.0
+  },
+  {
+   "date": "2026-12-14",
+   "level": "CLEAR",
+   "score": 0.0
+  },
+  {
+   "date": "2026-12-15",
+   "level": "CLEAR",
+   "score": 0.0
+  }
+ ],
+ "thresholds": {
+  "watch": 3.36,
+  "amber": 4.11,
+  "red": 5.61
+ }
+}
