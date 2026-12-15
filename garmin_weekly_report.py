@@ -31,7 +31,8 @@ import smtplib
 import sys
 import time
 import urllib.parse
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
@@ -78,13 +79,42 @@ def r1(v):
 
 
 def daily_hrv(row: dict):
-    """HRV for one day, preferring the nightly overnight reading but falling
-    back to Garmin's own rolling weekly average when the nightly figure is
-    missing (avgOvernightHrv isn't populated for every device/night, but
-    hrvSummary.weeklyAvg reliably is) — so a gap in one source doesn't blank
-    out the whole week."""
-    v = row.get("avg_overnight_hrv")
-    return v if v is not None else row.get("hrv_weekly_avg")
+    """HRV for one night. Order of preference:
+      1. avg_overnight_hrv  (sleep DTO — no longer populated for this watch)
+      2. hrv_last_night     (hrvSummary.lastNightAvg — the real nightly value)
+      3. hrv_weekly_avg     (Garmin's 7-day rolling average — last resort only)
+    Before this fix every report since August was silently on option 3, so
+    the "HRV" figure was an average of a rolling average and lagged sharp
+    drops (e.g. 63 ms on the night of Dec 9 showed up as 73)."""
+    for key in ("avg_overnight_hrv", "hrv_last_night", "hrv_weekly_avg"):
+        v = row.get(key)
+        if v is not None:
+            return v
+    return None
+
+
+# Nights shorter than this are almost always a tracking gap (watch off/flat,
+# sleep window not detected) rather than real sleep, so they're excluded from
+# the sleep averages instead of dragging the weekly score down.
+MIN_PLAUSIBLE_SLEEP_SECONDS = 3 * 3600
+
+LOCAL_TZ = ZoneInfo("Africa/Nairobi")
+
+
+def report_week() -> tuple:
+    """The Mon–Sun week this run reports on, in Nairobi time.
+
+    Pinned to the calendar week rather than "the 7 days before whenever the
+    runner happened to start", so a late GitHub run (it fired 14h late on
+    Dec 13) still reports the same week instead of silently shifting the
+    window and skipping a day. WEEK_END=YYYY-MM-DD overrides for backfills."""
+    override = os.environ.get("WEEK_END")
+    if override:
+        end = date.fromisoformat(override)
+    else:
+        today = datetime.now(LOCAL_TZ).date()
+        end = today - timedelta(days=(today.weekday() - 6) % 7)  # most recent Sunday (today if Sunday)
+    return end - timedelta(days=6), end
 
 
 # ---------- Garmin pulls ----------
@@ -145,6 +175,7 @@ def pull_week(client: Garmin, end: date):
 
         try:
             hrv = client.get_hrv_data(iso)
+            row["hrv_last_night"] = safe_get(hrv, "hrvSummary", "lastNightAvg")
             row["hrv_weekly_avg"] = safe_get(hrv, "hrvSummary", "weeklyAvg")
             row["hrv_status"] = safe_get(hrv, "hrvSummary", "status")
         except Exception as e:
@@ -152,8 +183,11 @@ def pull_week(client: Garmin, end: date):
 
         try:
             readiness = client.get_training_readiness(iso)
-            if readiness and isinstance(readiness, list) and readiness:
-                row["training_readiness"] = readiness[0].get("score")
+            # Newer garminconnect versions return a dict, older ones a list.
+            if isinstance(readiness, list) and readiness:
+                readiness = readiness[0]
+            if isinstance(readiness, dict):
+                row["training_readiness"] = readiness.get("score")
         except Exception as e:
             print(f"  readiness pull failed for {iso}: {e}")
 
@@ -209,8 +243,13 @@ def compute_averages(rows) -> dict:
     """Weekly averages. Keys match the schema already used by 15 weeks of
     history in reports/*.json, so trend calculations work immediately."""
 
+    sleep_fields = {"sleep_score", "sleep_seconds", "deep_seconds", "light_seconds",
+                    "rem_seconds", "awake_seconds"}
+    valid_sleep = [r for r in rows if (r.get("sleep_seconds") or 0) >= MIN_PLAUSIBLE_SLEEP_SECONDS]
+
     def avg(field):
-        vals = [r[field] for r in rows if r.get(field) is not None]
+        source = valid_sleep if field in sleep_fields else rows
+        vals = [r[field] for r in source if r.get(field) is not None]
         return round(sum(vals) / len(vals), 1) if vals else None
 
     def total(field):
@@ -236,6 +275,9 @@ def compute_averages(rows) -> dict:
         "weekly_intensity_minutes": total("intensity_minutes"),
         "training_readiness": rows[-1].get("training_readiness") or "N/A",
         "total_steps": total("steps"),
+        "sleep_nights_tracked": len(valid_sleep),
+        "sleep_nights_excluded": [r["date"] for r in rows
+                                  if r.get("sleep_seconds") is not None and r not in valid_sleep],
     }
 
 
@@ -901,9 +943,26 @@ def send_email(subject: str, html_body: str):
 
 # ---------- main ----------
 
+def _set_output(name: str, value: str) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{name}={value}\n")
+
+
 def main():
-    end = date.today()
-    start = end - timedelta(days=6)
+    start, end = report_week()
+    _set_output("week_end", end.isoformat())
+
+    # The workflow has backup schedule slots; whichever fires first does the
+    # work and the rest exit here, so you never get the same week twice.
+    already = os.path.join(REPORTS_DIR, f"report_{end.isoformat()}.json")
+    if os.path.exists(already) and os.environ.get("FORCE", "").lower() not in ("1", "true", "yes"):
+        print(f"Report for week ending {end} already sent ({already}) — skipping.")
+        _set_output("skipped", "true")
+        return
+    _set_output("skipped", "false")
+
     print(f"Pulling Garmin data {start} -> {end}")
 
     client = login()
