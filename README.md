@@ -70,7 +70,22 @@ opens, one if it escalates, a reminder after 3 days, and an "all clear" after
 3 normal mornings in a row. It also refreshes `data/latest_signal.json`, which
 the dashboard's Illness Watch tab reads live.
 
-Teach it: **Actions → Log health event → Run workflow** (works from the GitHub
+**Teach it from your phone (main way).** Every flag email has a big
+**Check in** button that opens `checkin.html`: five tap questions (how you
+feel, symptoms, last night's sleep, the last 48h, your gut call), then **Send**
+opens your mail app with the answers filled in, addressed to your own Gmail.
+You get the prompt on the flag morning and the next two mornings. The daily
+check reads those emails over IMAP (same Gmail app password) and, once a flag
+has settled, turns your answers into a label: any real symptoms → illness;
+otherwise your gut call. If an illness turns up within 7 days of a flag you'd
+called "fighting something off", that flag is folded into the illness, because
+it was the early warning. Check in on a rough morning even without a flag —
+illnesses the watch missed are captured too. Bookmark
+`https://neshmwaniki.github.io/garmin-weekly-report/checkin.html` on your
+phone's home screen. Only coded answers are stored (`data/checkins.json`); the
+free-text note stays in your inbox.
+
+Manual alternative: **Actions → Log health event → Run workflow** (works from the GitHub
 mobile app). Pick what it was (`illness`, `fought_off`, `training_fatigue`,
 `work_stress`, `poor_sleep`, `false_alarm`) and the dates. The thresholds re-fit
 immediately: the early-warning line is placed halfway between your weakest
@@ -78,7 +93,7 @@ real illness warning and the strongest day you said wasn't illness. Labels live
 in `data/health_log.json`, the fitted model in `data/signal_model.json`.
 
 Backtest locally: `python health_signals.py backtest 2026-08-01 2026-12-15`.
-Tests: `python tests/test_health_signals.py`.
+Tests: `python tests/test_health_signals.py` and `python tests/test_checkins.py`.
 
 It is pattern detection on your own data, not a diagnosis.
 

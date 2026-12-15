@@ -16,6 +16,7 @@ Illness Watch panel stays current between Sunday reports.
 
 import json
 import os
+import re
 import smtplib
 import sys
 from datetime import date, datetime, timedelta
@@ -23,6 +24,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from zoneinfo import ZoneInfo
 
+import checkins as ci
 import health_signals as hs
 
 REPO_URL = "https://github.com/Neshmwaniki/garmin-weekly-report"
@@ -74,8 +76,31 @@ def _save_json(path, obj):
         f.write("\n")
 
 
-def decide(sig: dict, state: dict, today: date):
-    """Pure function: (email kind or None, new state)."""
+CHECKIN_PROMPT_DAYS = (1, 2)  # days after a flag opens: prompt on day 2 and day 3
+
+
+def decide(sig: dict, state: dict, today: date, checked_in_today: bool = False):
+    """Pure function: (email kind or None, new state). At most one email a day."""
+    kind, new = _decide_alert(sig, state, today)
+    eps = [dict(e) for e in state.get("episodes", [])]
+    if kind == "alert":
+        eps.append({"since": sig["date"], "peak": sig["level"]})
+    elif kind == "escalate" and eps:
+        eps[-1]["peak"] = sig["level"]
+    elif kind == "clear" and eps:
+        eps[-1]["closed"] = sig["date"]
+    new["episodes"] = eps[-30:]
+    # Follow-up check-in prompts on the next two mornings after a flag opens,
+    # unless you've already checked in today or another email went out.
+    if kind is None and eps and not checked_in_today and new.get("last_prompt") != today.isoformat():
+        age = (today - date.fromisoformat(eps[-1]["since"])).days
+        if age in CHECKIN_PROMPT_DAYS and not eps[-1].get("labelled"):
+            kind = "checkin"
+            new["last_prompt"] = today.isoformat()
+    return kind, new
+
+
+def _decide_alert(sig: dict, state: dict, today: date):
     lvl = sig["level"]
     rank = hs.LEVELS[lvl]["rank"]
     new = dict(state)
@@ -116,9 +141,19 @@ def build_email(kind: str, sig: dict, state: dict) -> tuple:
         "escalate": f"{meta['emoji']} Stepped up to {meta['label'].lower()}",
         "reminder": f"{meta['emoji']} Still elevated since {state.get('since')}",
         "clear": "🟢 All clear — back within your normal range",
+        "checkin": None,
     }
+    if kind == "checkin":
+        eps = state.get("episodes") or [{}]
+        n = (date.fromisoformat(sig["date"]) - date.fromisoformat(eps[-1].get("since", sig["date"]))).days + 1
+        titles["checkin"] = f"{meta['emoji'] if lvl != 'NODATA' else '📝'} Day {n} check-in — 30 seconds, 5 taps"
     subject = titles[kind]
-    if kind == "clear":
+    if kind == "checkin":
+        intro = (f"You were flagged on {date.fromisoformat((state.get('episodes') or [{}])[-1].get('since', sig['date'])).strftime('%a %-d %b')}. "
+                 f"Today you're at <b style=\"color:{meta['color']}\">{meta['label'].lower()}</b>. How you actually feel over these "
+                 "few days is what tells the model whether a flag like this means illness — 30 seconds on your phone.")
+        advice = []
+    elif kind == "clear":
         intro = (f"Three mornings back in your normal range after the flag on {state.get('since')}. "
                  "Was it illness, or something else? One tap to tell the model — it uses this to tune itself. "
                  "(Numbers can bounce back briefly before an illness fully lands — they did for 3 days in Dec 2026 — so give it another easy day if you feel off.)")
@@ -130,6 +165,8 @@ def build_email(kind: str, sig: dict, state: dict) -> tuple:
         intro = ref + "It's an early warning from your own baselines, not a diagnosis."
         advice = guidance(lvl)
 
+    survey = ci.checkin_url(sig["date"], lvl if lvl in ("WATCH", "AMBER", "RED") else None, os.environ.get("GMAIL_USER"))
+    cta = {"clear": "What was it? 30-sec check-in", "checkin": "Check in now"}.get(kind, "How do you feel? 30-sec check-in")
     li = lambda items: "".join(
         f'<tr><td style="padding:3px 8px 3px 0;vertical-align:top;color:{meta["color"]};">•</td>'
         f'<td style="padding:3px 0;color:#D1D5DB;font-size:14px;line-height:1.5;">{x}</td></tr>' for x in items)
@@ -152,13 +189,14 @@ def build_email(kind: str, sig: dict, state: dict) -> tuple:
    <table cellpadding="0" cellspacing="0" border="0">{li(advice)}</table>
   </div>'''}
   <div style="padding:20px 28px 28px;">
-   <a href="{LOG_URL}" style="display:block;text-align:center;background:{meta['color']};color:#000;text-decoration:none;padding:13px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-family:monospace;">Tell the model what it was &gt;</a>
+   <a href="{survey}" style="display:block;text-align:center;background:{meta['color']};color:#000;text-decoration:none;padding:15px;border-radius:10px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:monospace;">📝 {cta} &gt;</a>
    <a href="{DASHBOARD_URL}#illness" style="display:block;text-align:center;color:#888;text-decoration:none;padding:12px 0 0;font-size:12px;font-family:monospace;">Open the dashboard</a>
    <p style="font-size:11px;color:#555;line-height:1.5;margin:14px 0 0;">Score {sig['score']} (early warning ≥ {hs.load_model()['thresholds']['amber']}). Pattern detection on your own Garmin data — not medical advice.</p>
   </div>
  </div>
 </body></html>"""
-    text = subject + "\n\n" + intro + "\n\n" + "\n".join("• " + b for b in bullets + advice) + f"\n\nLog it: {LOG_URL}"
+    text = (subject + "\n\n" + re.sub("<[^>]+>", "", intro) + "\n\n" + "\n".join("• " + b for b in bullets + advice)
+            + f"\n\nCheck in (30 sec): {survey}\nOr log it manually: {LOG_URL}")
     return subject, html, text
 
 
@@ -196,6 +234,15 @@ def main():
         print(f"Pulled {len(rows)} day(s) {start} → {today}; {hs.merge_rows(series, rows)} changed")
         hs.save_series(series)
 
+    # Check-ins you emailed from the phone survey (same Gmail app password).
+    store = ci.load()
+    if os.environ.get("SKIP_PULL") != "1" and os.environ.get("GMAIL_APP_PASSWORD"):
+        try:
+            got = ci.fetch_gmail(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"])
+            print(f"Check-in mails found: {len(got)}; new: {ci.ingest(store, got)}")
+        except Exception as e:  # never let mail trouble stop the health check
+            print(f"  check-in fetch failed: {e}")
+
     model = hs.load_model()
     sig = hs.compute_signal(series, today, model)
     if sig["level"] == "NODATA":  # watch not synced yet — fall back to yesterday for the dashboard only
@@ -205,11 +252,13 @@ def main():
     else:
         recent = hs.run_range(series, today - timedelta(days=27), today, model)
         _save_json(LATEST_PATH, {**sig, "checked": today.isoformat(), "explain": hs.explain(sig),
-                                 "strip": [{"date": s["date"], "level": s["level"], "score": s["score"]} for s in recent],
+                                 "strip": [{"date": s["date"], "level": s["level"], "score": s["score"],
+                                            "note": ci.summary(store.get("by_date", {}).get(s["date"]))} for s in recent],
                                  "thresholds": model["thresholds"]})
     print(f"{sig['date']}: {sig['level']} score={sig['score']} contrib={sig.get('contrib')}")
 
-    kind, new_state = decide(sig, state, today)
+    checked_in = today.isoformat() in store.get("by_date", {})
+    kind, new_state = decide(sig, state, today, checked_in)
     if kind:
         subject, html, text = build_email(kind, sig, new_state if kind != "clear" else state)
         if os.environ.get("DRY_RUN") == "1":
@@ -219,6 +268,9 @@ def main():
         else:
             send(subject, html, text)
             print("Sent:", subject)
+    for lab in ci.apply_labels(store, new_state.get("episodes", []), today):
+        print(f"Labelled from check-ins: {lab['kind']} {lab['start']}→{lab['end']}")
+    ci.save(store)
     _save_json(STATE_PATH, new_state)
 
 
