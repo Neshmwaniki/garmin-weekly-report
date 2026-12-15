@@ -38,6 +38,8 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          # A manual run always re-checks (the second scheduled slot skips if the first already scored today).
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: python daily_check.py
       - name: Save data
         run: |

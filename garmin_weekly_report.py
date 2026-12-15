@@ -38,6 +38,7 @@ from email.mime.text import MIMEText
 
 from google import genai
 
+import checkins as ci
 import health_signals as hs
 import ui_assets as ui
 from garminconnect import (
@@ -453,35 +454,55 @@ DEFAULT_ANALYSIS = {
 GEMINI_MODEL_FALLBACKS = ["gemini-3.7-flash", "gemini-2.5-flash"]
 
 
+def _extract_json(text: str) -> dict:
+    """Tolerate code fences or stray prose around the JSON object."""
+    if not text:
+        raise ValueError("empty response (no text returned — possibly blocked or out of tokens)")
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError(f"no JSON object in response: {text[:160]!r}")
+    return json.loads(text[start:end + 1])
+
+
 def get_gemini_analysis(context: dict) -> dict:
+    """Coaching narrative. Retries transient errors (429/5xx) with backoff and,
+    if everything fails, returns the fallback copy WITH the reason recorded in
+    `_gemini_error` — that lands in reports/report_<week>.json, so a failure is
+    visible without opening the Actions logs."""
     client = genai.Client(api_key=env("GEMINI_API_KEY"))
     context_json = json.dumps(context, indent=2, default=str)
+    prompt = ANALYSIS_PROMPT.format(context=context_json)
 
-    last_error = None
+    errors = []
     for model_name in GEMINI_MODEL_FALLBACKS:
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=ANALYSIS_PROMPT.format(context=context_json),
-            )
-            text = response.text.strip()
-            if text.startswith("```"):
-                text = text.split("\n", 1)[-1]
-                text = text.rsplit("```", 1)[0].strip()
-                if text.startswith("json"):
-                    text = text[4:].strip()
-            parsed = json.loads(text)
-            # Make sure every expected key exists even if the model dropped one.
-            merged = dict(DEFAULT_ANALYSIS)
-            merged.update(parsed)
-            merged["metrics"] = {**DEFAULT_ANALYSIS["metrics"], **parsed.get("metrics", {})}
-            return merged
-        except Exception as e:
-            print(f"  Gemini model '{model_name}' failed: {e}")
-            last_error = e
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config={"response_mime_type": "application/json", "temperature": 0.7},
+                )
+                parsed = _extract_json(getattr(response, "text", None))
+                merged = dict(DEFAULT_ANALYSIS)
+                merged.update(parsed)
+                merged["metrics"] = {**DEFAULT_ANALYSIS["metrics"], **(parsed.get("metrics") or {})}
+                if not isinstance(merged.get("top_actions"), list):
+                    merged["top_actions"] = DEFAULT_ANALYSIS["top_actions"]
+                merged["_model"] = model_name
+                return merged
+            except Exception as e:
+                msg = f"{model_name} attempt {attempt + 1}: {type(e).__name__}: {str(e)[:300]}"
+                print("  Gemini " + msg)
+                errors.append(msg)
+                transient = any(code in str(e) for code in ("429", "500", "502", "503", "504", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "DEADLINE"))
+                if not transient:
+                    break  # bad model name / bad request: try the next model instead of retrying
+                time.sleep(15 * (attempt + 1))
 
-    print(f"All Gemini models failed ({last_error}); using fallback narrative.")
-    return DEFAULT_ANALYSIS
+    print("All Gemini models failed; using fallback narrative.")
+    fallback = dict(DEFAULT_ANALYSIS)
+    fallback["_gemini_error"] = errors[-4:]
+    return fallback
 
 
 # ---------- chart images for the email (email clients can't run JS/canvas) ----------
@@ -629,12 +650,16 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .watch-card ul { margin:10px 0 0; padding-left:18px; color:#CCC; font-size:13.5px; line-height:1.6; }
   .strip-wrap { position:relative; background:#0A0A0A; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
   .strip { display:grid; grid-template-columns: repeat(28, 1fr); gap:2px; }
-  .strip-cell { height:34px; border:none; border-radius:4px; cursor:pointer; padding:0; outline-offset:2px; }
+  .strip-cell { position:relative; height:34px; border:none; border-radius:4px; cursor:pointer; padding:0; outline-offset:2px; }
+  .ci-dot { position:absolute; left:50%; bottom:4px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#fff; box-shadow:0 0 0 1.5px rgba(0,0,0,.5); }
+  .cta.primary { background:var(--green); color:#000; border-color:var(--green); font-weight:bold; }
+  .cta.primary:hover { color:#000; }
+  .cta-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   .strip-cell:hover, .strip-cell:focus-visible { outline:2px solid #fff; }
   .strip-axis { display:flex; justify-content:space-between; font-size:10px; font-family:monospace; color:var(--dim); margin-top:8px; }
   .legend { display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:11px; color:#BBB; font-family:monospace; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
-  .tip { position:absolute; pointer-events:none; background:#111; border:1px solid #333; border-radius:8px; padding:8px 10px; font-size:12px; font-family:monospace; color:#ddd; white-space:nowrap; opacity:0; transform:translate(-50%,-110%); transition:opacity .1s; z-index:4; }
+  .tip { position:absolute; pointer-events:none; background:#111; border:1px solid #333; border-radius:8px; padding:8px 10px; font-size:12px; font-family:monospace; color:#ddd; width:max-content; max-width:240px; white-space:normal; line-height:1.45; opacity:0; transform:translate(-50%,-110%); transition:opacity .1s; z-index:4; }
   .how { font-size:12.5px; line-height:1.6; color:#999; background:#080808; border:1px dashed #222; border-radius:10px; padding:14px 16px; }
   .how b { color:#ddd; }
   .cta { display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:#0D0D0D; border:1px solid #2a2a2a; color:#ddd; padding:10px 14px; border-radius:8px; text-decoration:none; font-family:monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
@@ -768,9 +793,10 @@ __ACTIVITIES_ROWS__
       const show = () => {
         const d = new Date(c.dataset.date + 'T00:00:00');
         tip.innerHTML = '<b>' + d.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'}) + '</b><br>' +
-                        c.dataset.level + ' &middot; score ' + c.dataset.score;
+                        c.dataset.level + ' &middot; score ' + c.dataset.score +
+                        (c.dataset.note ? '<br><span style="color:#9CA3AF">You said: ' + c.dataset.note + '</span>' : '');
         const r = c.getBoundingClientRect(), p = root.getBoundingClientRect();
-        tip.style.left = (r.left - p.left + r.width / 2) + 'px'; tip.style.top = (r.top - p.top) + 'px'; tip.style.opacity = 1;
+        tip.style.left = Math.min(Math.max(r.left - p.left + r.width / 2, 124), p.width - 124) + 'px'; tip.style.top = (r.top - p.top) + 'px'; tip.style.opacity = 1;
       };
       c.addEventListener('mouseenter', show); c.addEventListener('focus', show); c.addEventListener('click', show);
       c.addEventListener('mouseleave', () => tip.style.opacity = 0); c.addEventListener('blur', () => tip.style.opacity = 0);
@@ -801,7 +827,8 @@ __ACTIVITIES_ROWS__
       const strip = document.querySelector('#tab-illness .strip');
       strip.innerHTML = sig.strip.map(s => {
         const l = LEVELS[s.level] || LEVELS.NODATA, sc = s.score == null ? '—' : s.score.toFixed(1);
-        return '<button class="strip-cell" style="background:' + l.color + '" data-date="' + s.date + '" data-level="' + l.label + '" data-score="' + sc + '" aria-label="' + s.date + ': ' + l.label + ', score ' + sc + '"></button>';
+        const note = (s.note || '').replace(/"/g, '&quot;');
+        return '<button class="strip-cell" style="background:' + l.color + '" data-date="' + s.date + '" data-level="' + l.label + '" data-score="' + sc + '" data-note="' + note + '" aria-label="' + s.date + ': ' + l.label + ', score ' + sc + '">' + (note ? '<span class="ci-dot"></span>' : '') + '</button>';
       }).join('');
       const ax = document.querySelector('#tab-illness .strip-axis');
       if (ax) ax.innerHTML = '<span>' + sig.strip[0].date.slice(5) + '</span><span>' + sig.strip[sig.strip.length - 1].date.slice(5) + '</span>';
@@ -1030,6 +1057,7 @@ def _build_illness_html(health: dict) -> str:
     cal = model.get("calibration") or {}
     legend = "".join(f'<span><i style="background:{hs.LEVELS[k]["color"]}"></i>{hs.LEVELS[k]["label"]}</span>'
                      for k in ("CLEAR", "WATCH", "AMBER", "RED", "NODATA"))
+    legend += '<span><i style="background:#444;position:relative"><span class="ci-dot" style="bottom:2px"></span></i>You checked in</span>'
     eps = health.get("episodes") or []
     ep_txt = "; ".join(f'{e["start"]} to {e["end"]}' for e in eps) or "none yet"
     meta = f'Night of {latest["date"]} &middot; score {latest["score"]}' if latest else "No data yet"
@@ -1052,8 +1080,13 @@ def _build_illness_html(health: dict) -> str:
       <b>What it has learned.</b> Fitted to {cal.get('illness_episodes', 0)} illness episode(s) ({ep_txt}) and
       {cal.get('not_illness_labels', 0)} "not illness" labels. The early-warning line sits halfway between your weakest real warning
       (score {cal.get('weakest_illness_peak', '—')}) and the strongest day you said wasn't illness ({cal.get('strongest_not_illness', '—')}),
-      and re-fits every time you log an event.
-      <br><a class="cta" href="{LOG_EVENT_URL}" target="_blank" rel="noopener">{ui.icon('target', 14)} Log what a flag was</a>
+      and re-fits every time you log an event.<br><br>
+      <b>Check-ins teach it.</b> After a flag you'll get a 30-second, 5-tap survey that morning and the next two. Your answers
+      become labels automatically: symptoms → illness; otherwise your gut call (fighting something off, training, stress, a bad night).
+      Check in on a rough morning even without a flag &mdash; illnesses the watch missed are the most useful labels of all.
+      {health.get('checkins_28d', 0)} check-in(s) in the last 28 days.
+      <div class="cta-row"><a class="cta primary" href="checkin.html">{ui.icon('target', 14, '#000')} Check in now</a>
+      <a class="cta" href="{LOG_EVENT_URL}" target="_blank" rel="noopener">Log manually</a></div>
     </div>"""
 
 
@@ -1262,10 +1295,13 @@ def build_health_context(series: dict, end: date) -> dict:
     worst = max(scored, key=lambda s: s["score"], default=None)
     latest = next((s for s in reversed(strip) if s["level"] != "NODATA"), None)
     log = hs.load_log()
+    store = ci.load()
     hrv28 = [(series.get(s["date"]) or {}).get("hrv") for s in strip]
     return {
         "model": model,
-        "strip": [{"date": s["date"], "level": s["level"], "score": s["score"]} for s in strip],
+        "strip": [{"date": s["date"], "level": s["level"], "score": s["score"],
+                   "note": ci.summary(store.get("by_date", {}).get(s["date"]))} for s in strip],
+        "checkins_28d": sum(1 for s in strip if s["date"] in store.get("by_date", {})),
         "latest": latest,
         "latest_explain": hs.explain(latest) if latest else [],
         "worst": worst,
@@ -1357,6 +1393,7 @@ def main():
 
     full_html = build_full_report_html(averages, trends, ai_analysis, history, rows, activities, start, end, health)
     save_report_html(full_html)
+    ci.write_page()  # keep the phone survey in step with checkins.QUESTIONS
     print("Interactive dashboard saved to report.html")
 
     highlights_html = build_highlights_email(averages, trends, ai_analysis, rows, start, end, health)

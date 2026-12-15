@@ -53,7 +53,7 @@ def test_alert_lifecycle_needs_three_clear_days_to_close():
     kind, st = dc.decide(sig("RED", d0 + timedelta(1)), st, d0 + timedelta(1))
     assert kind == "escalate"
     for i in (2, 3):
-        kind, st = dc.decide(sig("CLEAR", d0 + timedelta(i)), st, d0 + timedelta(i))
+        kind, st = dc.decide(sig("CLEAR", d0 + timedelta(i)), st, d0 + timedelta(i), checked_in_today=True)
         assert kind is None
     kind, st = dc.decide(sig("CLEAR", d0 + timedelta(4)), st, d0 + timedelta(4))
     assert kind == "clear" and not st["open"]

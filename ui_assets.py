@@ -168,6 +168,8 @@ def risk_strip(strip: list, levels: dict) -> str:
         lv = levels.get(s["level"], levels["NODATA"])
         score = "—" if s.get("score") is None else f'{s["score"]:.1f}'
         d = s["date"]
+        note = html.escape(s.get("note") or "")
+        dot = '<span class="ci-dot"></span>' if note else ""
         cells.append(f'<button class="strip-cell" style="background:{lv["color"]}" data-date="{d}" data-level="{lv["label"]}" '
-                     f'data-score="{score}" aria-label="{d}: {lv["label"]}, score {score}"></button>')
+                     f'data-score="{score}" data-note="{note}" aria-label="{d}: {lv["label"]}, score {score}{(", you said: " + note) if note else ""}">{dot}</button>')
     return '<div class="strip">' + "".join(cells) + "</div>"

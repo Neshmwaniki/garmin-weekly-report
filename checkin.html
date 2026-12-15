@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<title>Morning check-in</title>
+<style>
+  :root { color-scheme: dark; --line:#1f1f1f; --green:#22C55E; --muted:#8a8a8a; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:#050505; color:#fff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:520px; margin:0 auto; padding:22px 16px 140px; }
+  .top { display:flex; align-items:center; gap:10px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; border:1px solid rgba(34,197,94,.4); color:var(--green); font:bold 10px monospace; letter-spacing:.16em; text-transform:uppercase; }
+  h1 { font-size:24px; margin:14px 0 4px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:14px; line-height:1.5; margin:0 0 6px; }
+  .flag { display:none; margin:14px 0 4px; padding:12px 14px; border-radius:12px; background:#0d0d0d; border:1px solid var(--line); border-left:4px solid var(--fc,#f18a59); font-size:13.5px; line-height:1.5; color:#ddd; }
+  .progress { height:4px; background:#151515; border-radius:4px; margin:18px 0 6px; overflow:hidden; }
+  .progress i { display:block; height:100%; width:0; background:var(--green); transition:width .25s; }
+  .q { background:#0b0b0b; border:1px solid var(--line); border-radius:16px; padding:16px; margin:14px 0; }
+  .q h2 { display:flex; gap:10px; align-items:baseline; font-size:16px; margin:0 0 4px; }
+  .q h2 .n { flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#161616; color:#bbb; font:bold 11px monospace; display:inline-flex; align-items:center; justify-content:center; }
+  .q.answered h2 .n { background:var(--green); color:#000; }
+  .hint { color:#666; font-size:12px; margin:0 0 10px 32px; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .feel .opts { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .chip { appearance:none; border:1px solid #2a2a2a; background:#121212; color:#ddd; border-radius:12px; padding:11px 13px; font-size:14.5px; display:inline-flex; align-items:center; gap:8px; cursor:pointer; min-height:46px; transition:all .12s; }
+  .feel .chip { flex-direction:column; gap:4px; padding:10px 2px; font-size:11.5px; text-align:center; }
+  .feel .chip .e { font-size:28px; }
+  .chip[aria-pressed="true"] { background:rgba(34,197,94,.14); border-color:var(--green); color:#fff; }
+  .chip:active { transform:scale(.97); }
+  textarea, input[type=email] { width:100%; margin-top:10px; background:#0f0f0f; border:1px solid #2a2a2a; color:#eee; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; line-height:1.4; }
+  .private { color:#666; font-size:12px; margin-top:6px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(transparent, #050505 30%); }
+  .bar .in { max-width:520px; margin:0 auto; }
+  .send { width:100%; border:none; border-radius:14px; padding:17px; background:var(--green); color:#000; font:800 14px monospace; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+  .send:disabled { background:#1d1d1d; color:#555; }
+  .need { text-align:center; color:#666; font-size:12px; margin-top:7px; }
+  .done { display:none; text-align:center; padding:40px 10px; }
+  .done .big { font-size:56px; }
+  .done h2 { margin:10px 0 6px; }
+  .done p { color:#aaa; line-height:1.55; font-size:14.5px; }
+  .copy { margin-top:14px; background:#111; border:1px solid #2a2a2a; color:#ddd; border-radius:10px; padding:10px 14px; font:12px monospace; cursor:pointer; }
+  pre { text-align:left; white-space:pre-wrap; background:#0b0b0b; border:1px solid var(--line); border-radius:10px; padding:12px; font-size:12px; color:#bbb; }
+</style>
+</head>
+<body>
+<div class="wrap" id="form">
+  <div class="top"><span class="badge"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg> Illness watch</span></div>
+  <h1>Morning check-in</h1>
+  <p class="sub" id="when">30 seconds · 5 taps · teaches your illness watch</p>
+  <div class="flag" id="flag"></div>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="q feel" data-q="feel" data-multi="0"><h2><span class="n">1</span>How do you feel right now?</h2><div class="opts"><button class="chip" type="button" data-v="great" aria-pressed="false"><span class="e">😀</span><span>Great</span></button><button class="chip" type="button" data-v="fine" aria-pressed="false"><span class="e">🙂</span><span>Fine</span></button><button class="chip" type="button" data-v="off" aria-pressed="false"><span class="e">😐</span><span>A bit off</span></button><button class="chip" type="button" data-v="rough" aria-pressed="false"><span class="e">😣</span><span>Rough</span></button><button class="chip" type="button" data-v="sick" aria-pressed="false"><span class="e">🤒</span><span>Sick</span></button></div></div>
+  <div class="q symptoms" data-q="symptoms" data-multi="1"><h2><span class="n">2</span>Any of these?</h2><div class="hint">Tap all that apply</div><div class="opts"><button class="chip" type="button" data-v="none" aria-pressed="false"><span class="e">✅</span><span>None</span></button><button class="chip" type="button" data-v="throat" aria-pressed="false"><span class="e">🗣️</span><span>Sore throat</span></button><button class="chip" type="button" data-v="nose" aria-pressed="false"><span class="e">🤧</span><span>Runny / blocked nose</span></button><button class="chip" type="button" data-v="cough" aria-pressed="false"><span class="e">😮‍💨</span><span>Cough</span></button><button class="chip" type="button" data-v="fever" aria-pressed="false"><span class="e">🌡️</span><span>Fever or chills</span></button><button class="chip" type="button" data-v="aches" aria-pressed="false"><span class="e">🦴</span><span>Body aches</span></button><button class="chip" type="button" data-v="headache" aria-pressed="false"><span class="e">🤕</span><span>Headache</span></button><button class="chip" type="button" data-v="stomach" aria-pressed="false"><span class="e">🤢</span><span>Stomach upset</span></button><button class="chip" type="button" data-v="tired" aria-pressed="false"><span class="e">🥱</span><span>Unusually tired</span></button></div></div>
+  <div class="q sleep" data-q="sleep" data-multi="0"><h2><span class="n">3</span>Last night&#x27;s sleep</h2><div class="opts"><button class="chip" type="button" data-v="fine" aria-pressed="false"><span class="e">😴</span><span>Slept fine</span></button><button class="chip" type="button" data-v="late" aria-pressed="false"><span class="e">🌙</span><span>Went to bed late</span></button><button class="chip" type="button" data-v="woke" aria-pressed="false"><span class="e">🔁</span><span>Woke up a lot</span></button><button class="chip" type="button" data-v="disturbed" aria-pressed="false"><span class="e">👶</span><span>Woken by family / noise</span></button><button class="chip" type="button" data-v="ill" aria-pressed="false"><span class="e">🤒</span><span>Felt ill in the night</span></button></div></div>
+  <div class="q context" data-q="context" data-multi="1"><h2><span class="n">4</span>Anything in the last 48 hours?</h2><div class="hint">Tap all that apply</div><div class="opts"><button class="chip" type="button" data-v="nothing" aria-pressed="false"><span class="e">➖</span><span>Nothing unusual</span></button><button class="chip" type="button" data-v="training" aria-pressed="false"><span class="e">🏋️</span><span>Hard training</span></button><button class="chip" type="button" data-v="stress" aria-pressed="false"><span class="e">💼</span><span>Work / life stress</span></button><button class="chip" type="button" data-v="alcohol" aria-pressed="false"><span class="e">🍷</span><span>Alcohol</span></button><button class="chip" type="button" data-v="late_meal" aria-pressed="false"><span class="e">☕</span><span>Late meal or caffeine</span></button><button class="chip" type="button" data-v="travel" aria-pressed="false"><span class="e">✈️</span><span>Travel</span></button></div></div>
+  <div class="q cause" data-q="cause" data-multi="0"><h2><span class="n">5</span>Your gut call — what is this?</h2><div class="opts"><button class="chip" type="button" data-v="getting_sick" aria-pressed="false"><span class="e">🤒</span><span>Getting sick</span></button><button class="chip" type="button" data-v="fighting_off" aria-pressed="false"><span class="e">🛡️</span><span>Fighting something off</span></button><button class="chip" type="button" data-v="training" aria-pressed="false"><span class="e">🏃</span><span>Training fatigue</span></button><button class="chip" type="button" data-v="stress" aria-pressed="false"><span class="e">💼</span><span>Stress</span></button><button class="chip" type="button" data-v="bad_night" aria-pressed="false"><span class="e">🌙</span><span>Just a bad night</span></button><button class="chip" type="button" data-v="not_sure" aria-pressed="false"><span class="e">🤷</span><span>Not sure</span></button></div></div>
+  <div class="q" id="q-note">
+    <h2><span class="n">+</span>Anything else? <span style="color:#666;font-weight:normal;font-size:13px;">(optional)</span></h2>
+    <textarea id="note" rows="2" placeholder="e.g. daughter had a cold, long-haul flight…"></textarea>
+    <div class="private">Stays in your email only — never saved to the repo.</div>
+  </div>
+  <div class="q" id="q-to" style="display:none">
+    <h2><span class="n">@</span>Your Gmail (one-time)</h2>
+    <input type="email" id="to" placeholder="the Gmail the report comes from" autocomplete="email">
+    <div class="private">Remembered on this phone only. Open the check-in from a report email and this fills itself in.</div>
+  </div>
+</div>
+<div class="done" id="done">
+  <div class="big">📨</div>
+  <h2>Almost done — hit Send</h2>
+  <p>Your mail app should be open with the answers filled in. Tap <b>Send</b> and tomorrow morning's check picks it up.</p>
+  <p style="font-size:13px;color:#777">Nothing opened? Copy this and email it to yourself with the subject shown.</p>
+  <pre id="preview"></pre>
+  <button class="copy" id="copy">Copy text</button>
+</div>
+<div class="bar" id="bar"><div class="in">
+  <button class="send" id="send" disabled>Send check-in</button>
+  <div class="need" id="need">Answer “How do you feel” and “Your gut call” to send</div>
+</div></div>
+<script>
+const Q = [{"id": "feel", "options": [["great", "😀", "Great"], ["fine", "🙂", "Fine"], ["off", "😐", "A bit off"], ["rough", "😣", "Rough"], ["sick", "🤒", "Sick"]]}, {"id": "symptoms", "options": [["none", "✅", "None"], ["throat", "🗣️", "Sore throat"], ["nose", "🤧", "Runny / blocked nose"], ["cough", "😮‍💨", "Cough"], ["fever", "🌡️", "Fever or chills"], ["aches", "🦴", "Body aches"], ["headache", "🤕", "Headache"], ["stomach", "🤢", "Stomach upset"], ["tired", "🥱", "Unusually tired"]]}, {"id": "sleep", "options": [["fine", "😴", "Slept fine"], ["late", "🌙", "Went to bed late"], ["woke", "🔁", "Woke up a lot"], ["disturbed", "👶", "Woken by family / noise"], ["ill", "🤒", "Felt ill in the night"]]}, {"id": "context", "options": [["nothing", "➖", "Nothing unusual"], ["training", "🏋️", "Hard training"], ["stress", "💼", "Work / life stress"], ["alcohol", "🍷", "Alcohol"], ["late_meal", "☕", "Late meal or caffeine"], ["travel", "✈️", "Travel"]]}, {"id": "cause", "options": [["getting_sick", "🤒", "Getting sick"], ["fighting_off", "🛡️", "Fighting something off"], ["training", "🏃", "Training fatigue"], ["stress", "💼", "Stress"], ["bad_night", "🌙", "Just a bad night"], ["not_sure", "🤷", "Not sure"]]}];
+const LEVELS = { WATCH:["#fbb315","Watch"], AMBER:["#f18a59","Early warning"], RED:["#dc3c3d","Strong signal"] };
+const p = new URLSearchParams(location.search);
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+const day = /^\d{4}-\d{2}-\d{2}$/.test(p.get('d') || '') ? p.get('d') : today.toISOString().slice(0, 10);
+const flag = (p.get('flag') || '').toUpperCase();
+let to = p.get('to') || '';
+try { if (to) localStorage.setItem('iw_to', to); else to = localStorage.getItem('iw_to') || ''; } catch (e) {}
+if (!to) document.getElementById('q-to').style.display = 'block';
+document.getElementById('when').textContent = new Date(day + 'T12:00:00').toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}) + ' · 30 seconds · 5 taps';
+if (LEVELS[flag]) {
+  const f = document.getElementById('flag');
+  f.style.display = 'block'; f.style.setProperty('--fc', LEVELS[flag][0]);
+  f.innerHTML = '<b style="color:' + LEVELS[flag][0] + '">' + LEVELS[flag][1] + '</b> — your HRV / resting HR moved away from your normal. Your answers tell the model whether that meant illness.';
+}
+const ans = {};
+document.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+  const q = btn.closest('.q'), id = q.dataset.q, multi = q.dataset.multi === '1', v = btn.dataset.v;
+  const excl = (v === 'none' || v === 'nothing');
+  if (!multi) {
+    q.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
+    ans[id] = [v];
+  } else {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on);
+    if (on && excl) q.querySelectorAll('.chip').forEach(c => { if (c !== btn) c.setAttribute('aria-pressed', 'false'); });
+    if (on && !excl) q.querySelectorAll('.chip[data-v="none"],.chip[data-v="nothing"]').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    ans[id] = [...q.querySelectorAll('.chip[aria-pressed="true"]')].map(c => c.dataset.v);
+  }
+  q.classList.toggle('answered', (ans[id] || []).length > 0);
+  if (!multi) { const next = q.nextElementSibling; if (next && next.classList.contains('q')) setTimeout(() => next.scrollIntoView({behavior:'smooth', block:'center'}), 180); }
+  refresh();
+}));
+function refresh() {
+  const answered = Q.filter(q => (ans[q.id] || []).length).length;
+  document.getElementById('prog').style.width = (answered / Q.length * 100) + '%';
+  const ok = (ans.feel || []).length && (ans.cause || []).length;
+  document.getElementById('send').disabled = !ok;
+  document.getElementById('need').style.visibility = ok ? 'hidden' : 'visible';
+}
+function body() {
+  const lines = ['date: ' + day];
+  if (flag) lines.push('flag: ' + flag);
+  Q.forEach(q => {
+    const v = ans[q.id] || [];
+    if (!v.length) return;
+    const names = v.map(x => (q.options.find(o => o[0] === x) || [x, '', x])[2]);
+    lines.push(q.id + ': ' + v.join(', ') + ' (' + names.join(', ') + ')');
+  });
+  const note = document.getElementById('note').value.trim();
+  if (note) lines.push('note: ' + note.replace(/\n/g, ' '));
+  lines.push('', '— sent from the illness-watch check-in. Only the coded answers are stored.');
+  return lines.join('\n');
+}
+document.getElementById('send').addEventListener('click', () => {
+  const t = (to || document.getElementById('to').value || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t)) { document.getElementById('q-to').style.display = 'block'; document.getElementById('to').focus(); return; }
+  try { localStorage.setItem('iw_to', t); } catch (e) {}
+  const subject = '[illness-watch check-in] ' + day;
+  const b = body();
+  document.getElementById('preview').textContent = 'To: ' + t + '\nSubject: ' + subject + '\n\n' + b;
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('bar').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  window.scrollTo(0, 0);
+  location.href = 'mailto:' + encodeURIComponent(t) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(b);
+});
+document.getElementById('copy').addEventListener('click', e => {
+  navigator.clipboard && navigator.clipboard.writeText(document.getElementById('preview').textContent).then(() => e.target.textContent = 'Copied ✓');
+});
+refresh();
+</script>
+</body>
+</html>
