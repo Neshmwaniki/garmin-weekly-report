@@ -1,0 +1,38 @@
+{
+ "baseline_window": [
+  4,
+  30
+ ],
+ "calibration": {
+  "days_scored": 214,
+  "fitted_on": "2026-12-15",
+  "illness_caught": 1,
+  "illness_episodes": 1,
+  "labelled_false_alarm_days": 0,
+  "labels_overlap": false,
+  "not_illness_labels": 3,
+  "strongest_not_illness": 3.77,
+  "unlabelled_amber_days": 10,
+  "weakest_illness_peak": 4.44
+ },
+ "min_baseline_days": 14,
+ "sd_floor": {
+  "hrv": 3.0,
+  "resp": 0.5,
+  "rhr": 1.0,
+  "shr": 1.0
+ },
+ "thresholds": {
+  "amber": 4.11,
+  "red": 5.61,
+  "watch": 3.36
+ },
+ "version": 1,
+ "weights": {
+  "hrv": 1.5,
+  "persistence": 0.5,
+  "resp": 0.75,
+  "rhr": 0.75,
+  "shr": 0.5
+ }
+}
