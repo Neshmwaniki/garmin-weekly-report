@@ -1,10 +1,10 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "level": "CLEAR",
  "score": 0.0,
  "components": {
-  "hrv": 1.1,
-  "rhr": -1.31
+  "hrv": 0.03,
+  "rhr": -0.58
  },
  "contrib": {
   "hrv": 0.0,
@@ -12,36 +12,30 @@
  },
  "detail": {
   "hrv": {
-   "today": 93,
-   "baseline": 81.2,
-   "sd": 8.0,
-   "z3": 1.1,
+   "today": 82,
+   "baseline": 81.7,
+   "sd": 8.5,
+   "z3": 0.03,
    "n": 26
   },
   "rhr": {
-   "today": 45,
-   "baseline": 48.8,
+   "today": 47,
+   "baseline": 48.7,
    "sd": 2.2,
-   "z3": -1.31,
+   "z3": -0.58,
    "n": 26
   }
  },
  "low_nights": 0,
- "load_48h": 0,
+ "load_48h": 123,
  "usual_load_48h": 127,
  "heavy_load": false,
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "explain": [
-  "HRV 93 ms vs your normal 81 ms (+12)",
-  "Resting HR 45 bpm vs normal 49 (-4)"
+  "HRV 82 ms vs your normal 82 ms (+0)",
+  "Resting HR 47 bpm vs normal 49 (-2)"
  ],
  "strip": [
-  {
-   "date": "2026-11-18",
-   "level": "CLEAR",
-   "score": 2.94,
-   "note": ""
-  },
   {
    "date": "2026-11-19",
    "level": "CLEAR",
@@ -203,6 +197,12 @@
    "level": "CLEAR",
    "score": 0.0,
    "note": "Fine · Cough · gut: Not sure"
+  },
+  {
+   "date": "2026-12-16",
+   "level": "CLEAR",
+   "score": 0.0,
+   "note": ""
   }
  ],
  "thresholds": {
