@@ -1,10 +1,10 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "level": "CLEAR",
  "score": 0.0,
  "components": {
-  "hrv": 0.22,
-  "rhr": -0.3
+  "hrv": 0.57,
+  "rhr": -0.48
  },
  "contrib": {
   "hrv": 0.0,
@@ -12,37 +12,30 @@
  },
  "detail": {
   "hrv": {
-   "today": 88,
-   "baseline": 82.7,
+   "today": 94,
+   "baseline": 83.4,
    "sd": 9.3,
-   "z3": 0.22,
+   "z3": 0.57,
    "n": 26
   },
   "rhr": {
-   "today": 46,
-   "baseline": 48.4,
-   "sd": 2.5,
-   "z3": -0.3,
+   "today": 45,
+   "baseline": 48.2,
+   "sd": 2.6,
+   "z3": -0.48,
    "n": 26
   }
  },
  "low_nights": 0,
- "load_48h": 276,
- "usual_load_48h": 127,
- "heavy_load": true,
- "checked": "2026-12-18",
+ "load_48h": 95,
+ "usual_load_48h": 120,
+ "heavy_load": false,
+ "checked": "2026-12-19",
  "explain": [
-  "HRV 88 ms vs your normal 83 ms (+5)",
-  "Resting HR 46 bpm vs normal 48 (-2)",
-  "Context: 276 intensity min in the previous 48h (≈2.2× your usual). Hard training can cause a dip like this too; one-night dips after a big day are ignored, so this one has lasted more than a night."
+  "HRV 94 ms vs your normal 83 ms (+11)",
+  "Resting HR 45 bpm vs normal 48 (-3)"
  ],
  "strip": [
-  {
-   "date": "2026-11-21",
-   "level": "CLEAR",
-   "score": 1.07,
-   "note": ""
-  },
   {
    "date": "2026-11-22",
    "level": "CLEAR",
@@ -201,6 +194,12 @@
   },
   {
    "date": "2026-12-18",
+   "level": "CLEAR",
+   "score": 0.0,
+   "note": ""
+  },
+  {
+   "date": "2026-12-19",
    "level": "CLEAR",
    "score": 0.0,
    "note": ""
