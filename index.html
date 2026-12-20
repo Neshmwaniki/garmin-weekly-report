@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weekly Report — Dec 07 to Dec 13, 2026</title>
+<title>Weekly Report — Dec 14 to Dec 20, 2026</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322C55E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2'/%3E%3C/svg%3E">
 <script src="assets/chart.umd.js"></script>
 <style>
@@ -108,12 +108,16 @@
   .watch-card ul { margin:10px 0 0; padding-left:18px; color:#CCC; font-size:13.5px; line-height:1.6; }
   .strip-wrap { position:relative; background:#0A0A0A; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
   .strip { display:grid; grid-template-columns: repeat(28, 1fr); gap:2px; }
-  .strip-cell { height:34px; border:none; border-radius:4px; cursor:pointer; padding:0; outline-offset:2px; }
+  .strip-cell { position:relative; height:34px; border:none; border-radius:4px; cursor:pointer; padding:0; outline-offset:2px; }
+  .ci-dot { position:absolute; left:50%; bottom:4px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#fff; box-shadow:0 0 0 1.5px rgba(0,0,0,.5); }
+  .cta.primary { background:var(--green); color:#000; border-color:var(--green); font-weight:bold; }
+  .cta.primary:hover { color:#000; }
+  .cta-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   .strip-cell:hover, .strip-cell:focus-visible { outline:2px solid #fff; }
   .strip-axis { display:flex; justify-content:space-between; font-size:10px; font-family:monospace; color:var(--dim); margin-top:8px; }
   .legend { display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:11px; color:#BBB; font-family:monospace; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
-  .tip { position:absolute; pointer-events:none; background:#111; border:1px solid #333; border-radius:8px; padding:8px 10px; font-size:12px; font-family:monospace; color:#ddd; white-space:nowrap; opacity:0; transform:translate(-50%,-110%); transition:opacity .1s; z-index:4; }
+  .tip { position:absolute; pointer-events:none; background:#111; border:1px solid #333; border-radius:8px; padding:8px 10px; font-size:12px; font-family:monospace; color:#ddd; width:max-content; max-width:240px; white-space:normal; line-height:1.45; opacity:0; transform:translate(-50%,-110%); transition:opacity .1s; z-index:4; }
   .how { font-size:12.5px; line-height:1.6; color:#999; background:#080808; border:1px dashed #222; border-radius:10px; padding:14px 16px; }
   .how b { color:#ddd; }
   .cta { display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:#0D0D0D; border:1px solid #2a2a2a; color:#ddd; padding:10px 14px; border-radius:8px; text-decoration:none; font-family:monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
@@ -154,16 +158,16 @@
   <circle cx="593" cy="86" r="70" fill="url(#sun)" class="hero-sun"/>
   <circle cx="593" cy="86" r="17" fill="#0aac23" opacity=".9"/>
   <path d="M0.0,105.5 C10.0,105.5 40.0,106.1 60.0,105.5 C80.0,104.8 100.0,103.3 120.0,101.5 C140.0,99.7 160.0,97.1 180.0,94.7 C200.0,92.3 220.0,89.4 240.0,87.1 C260.0,84.8 280.0,82.5 300.0,81.0 C320.0,79.5 340.0,78.4 360.0,78.1 C380.0,77.8 400.0,78.3 420.0,79.3 C440.0,80.4 460.0,82.3 480.0,84.3 C500.0,86.3 520.0,89.1 540.0,91.5 C560.0,94.0 580.0,96.8 600.0,98.9 C620.0,101.0 640.0,103.1 660.0,104.3 C680.0,105.4 700.0,106.1 720.0,106.0 C740.0,105.9 770.0,104.0 780.0,103.6 L820,220 L0,220 Z" fill="#0f2236" opacity=".9"/>
-  <path d="M0.0,86.9 C14.1,89.6 56.3,103.7 84.4,103.0 C112.6,102.2 140.7,84.2 168.9,82.2 C197.0,80.2 225.2,91.8 253.3,91.2 C281.5,90.5 309.6,79.3 337.8,78.3 C365.9,77.4 394.1,86.9 422.2,85.3 C450.4,83.8 478.5,62.7 506.7,68.9 C534.8,75.0 563.0,120.8 591.1,122.1 C619.3,123.3 647.4,85.7 675.6,76.3 C703.7,66.9 745.9,68.4 760.0,65.7 C774.1,63.0 760.0,61.1 760.0,60.1 L760,220 L0,220 Z" fill="url(#rBack)" opacity=".95"/>
-  <path d="M0.0,128.9 C4.7,128.2 18.8,121.7 28.1,124.8 C37.5,127.9 46.9,145.4 56.3,147.4 C65.7,149.5 75.1,140.5 84.4,137.1 C93.8,133.7 103.2,128.9 112.6,126.8 C122.0,124.8 131.4,126.8 140.7,124.8 C150.1,122.7 159.5,116.5 168.9,114.5 C178.3,112.4 187.7,111.7 197.0,112.4 C206.4,113.1 215.8,115.8 225.2,118.6 C234.6,121.3 244.0,127.5 253.3,128.9 C262.7,130.3 272.1,128.2 281.5,126.8 C290.9,125.5 300.2,121.0 309.6,120.6 C319.0,120.3 328.4,125.5 337.8,124.8 C347.2,124.1 356.5,115.5 365.9,116.5 C375.3,117.6 384.7,127.5 394.1,130.9 C403.5,134.4 412.8,134.0 422.2,137.1 C431.6,140.2 441.0,148.1 450.4,149.5 C459.8,150.8 469.1,150.5 478.5,145.4 C487.9,140.2 497.3,123.7 506.7,118.6 C516.0,113.4 525.4,115.2 534.8,114.5 C544.2,113.8 553.6,106.2 563.0,114.5 C572.3,122.7 581.7,155.3 591.1,163.9 C600.5,172.5 609.9,165.3 619.3,165.9 C628.6,166.6 638.0,177.3 647.4,168.0 C656.8,158.7 666.2,120.0 675.6,110.4 C684.9,100.7 694.3,111.7 703.7,110.4 C713.1,109.0 722.5,104.2 731.9,102.1 C741.2,100.1 755.3,98.7 760.0,98.0 L760,220 L0,220 Z" fill="url(#rFront)"/>
-  <path d="M0.0,128.9 C4.7,128.2 18.8,121.7 28.1,124.8 C37.5,127.9 46.9,145.4 56.3,147.4 C65.7,149.5 75.1,140.5 84.4,137.1 C93.8,133.7 103.2,128.9 112.6,126.8 C122.0,124.8 131.4,126.8 140.7,124.8 C150.1,122.7 159.5,116.5 168.9,114.5 C178.3,112.4 187.7,111.7 197.0,112.4 C206.4,113.1 215.8,115.8 225.2,118.6 C234.6,121.3 244.0,127.5 253.3,128.9 C262.7,130.3 272.1,128.2 281.5,126.8 C290.9,125.5 300.2,121.0 309.6,120.6 C319.0,120.3 328.4,125.5 337.8,124.8 C347.2,124.1 356.5,115.5 365.9,116.5 C375.3,117.6 384.7,127.5 394.1,130.9 C403.5,134.4 412.8,134.0 422.2,137.1 C431.6,140.2 441.0,148.1 450.4,149.5 C459.8,150.8 469.1,150.5 478.5,145.4 C487.9,140.2 497.3,123.7 506.7,118.6 C516.0,113.4 525.4,115.2 534.8,114.5 C544.2,113.8 553.6,106.2 563.0,114.5 C572.3,122.7 581.7,155.3 591.1,163.9 C600.5,172.5 609.9,165.3 619.3,165.9 C628.6,166.6 638.0,177.3 647.4,168.0 C656.8,158.7 666.2,120.0 675.6,110.4 C684.9,100.7 694.3,111.7 703.7,110.4 C713.1,109.0 722.5,104.2 731.9,102.1 C741.2,100.1 755.3,98.7 760.0,98.0" fill="none" stroke="#22C55E" stroke-width="2" opacity=".9"/>
-  <polyline points="563.0,111.5 591.1,160.9 619.3,162.9 647.4,165.0 675.6,107.4 703.7,107.4 731.9,99.1 760.0,95.0" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 5" opacity=".6"/>
-  <circle cx="754.0" cy="95.0" r="5" fill="#fff"/><circle cx="754.0" cy="95.0" r="11" fill="none" stroke="#fff" opacity=".35" class="hero-pulse"/>
+  <path d="M0.0,70.4 C14.1,74.1 56.3,90.3 84.4,92.7 C112.6,95.0 140.7,81.1 168.9,84.3 C197.0,87.4 225.2,114.4 253.3,111.7 C281.5,109.0 309.6,67.6 337.8,68.0 C365.9,68.4 394.1,115.4 422.2,114.2 C450.4,112.9 478.5,69.6 506.7,60.6 C534.8,51.6 563.0,55.3 591.1,60.3 C619.3,65.3 647.4,85.7 675.6,90.7 C703.7,95.7 745.9,91.4 760.0,90.4 C774.1,89.4 760.0,85.8 760.0,84.8 L760,220 L0,220 Z" fill="url(#rBack)" opacity=".95"/>
+  <path d="M0.0,112.4 C4.7,113.4 18.8,115.8 28.1,118.6 C37.5,121.3 46.9,127.5 56.3,128.9 C65.7,130.3 75.1,128.2 84.4,126.8 C93.8,125.5 103.2,121.0 112.6,120.6 C122.0,120.3 131.4,125.5 140.7,124.8 C150.1,124.1 159.5,115.5 168.9,116.5 C178.3,117.6 187.7,127.5 197.0,130.9 C206.4,134.4 215.8,134.0 225.2,137.1 C234.6,140.2 244.0,148.1 253.3,149.5 C262.7,150.8 272.1,150.5 281.5,145.4 C290.9,140.2 300.2,123.7 309.6,118.6 C319.0,113.4 328.4,115.2 337.8,114.5 C347.2,113.8 356.5,106.2 365.9,114.5 C375.3,122.7 384.7,155.3 394.1,163.9 C403.5,172.5 412.8,165.3 422.2,165.9 C431.6,166.6 441.0,177.3 450.4,168.0 C459.8,158.7 469.1,120.0 478.5,110.4 C487.9,100.7 497.3,111.7 506.7,110.4 C516.0,109.0 525.4,104.2 534.8,102.1 C544.2,100.1 553.6,98.0 563.0,98.0 C572.3,98.0 581.7,100.7 591.1,102.1 C600.5,103.5 609.9,101.8 619.3,106.2 C628.6,110.7 638.0,125.8 647.4,128.9 C656.8,132.0 666.2,126.8 675.6,124.8 C684.9,122.7 694.3,120.0 703.7,116.5 C713.1,113.1 722.5,103.1 731.9,104.2 C741.2,105.2 755.3,119.6 760.0,122.7 L760,220 L0,220 Z" fill="url(#rFront)"/>
+  <path d="M0.0,112.4 C4.7,113.4 18.8,115.8 28.1,118.6 C37.5,121.3 46.9,127.5 56.3,128.9 C65.7,130.3 75.1,128.2 84.4,126.8 C93.8,125.5 103.2,121.0 112.6,120.6 C122.0,120.3 131.4,125.5 140.7,124.8 C150.1,124.1 159.5,115.5 168.9,116.5 C178.3,117.6 187.7,127.5 197.0,130.9 C206.4,134.4 215.8,134.0 225.2,137.1 C234.6,140.2 244.0,148.1 253.3,149.5 C262.7,150.8 272.1,150.5 281.5,145.4 C290.9,140.2 300.2,123.7 309.6,118.6 C319.0,113.4 328.4,115.2 337.8,114.5 C347.2,113.8 356.5,106.2 365.9,114.5 C375.3,122.7 384.7,155.3 394.1,163.9 C403.5,172.5 412.8,165.3 422.2,165.9 C431.6,166.6 441.0,177.3 450.4,168.0 C459.8,158.7 469.1,120.0 478.5,110.4 C487.9,100.7 497.3,111.7 506.7,110.4 C516.0,109.0 525.4,104.2 534.8,102.1 C544.2,100.1 553.6,98.0 563.0,98.0 C572.3,98.0 581.7,100.7 591.1,102.1 C600.5,103.5 609.9,101.8 619.3,106.2 C628.6,110.7 638.0,125.8 647.4,128.9 C656.8,132.0 666.2,126.8 675.6,124.8 C684.9,122.7 694.3,120.0 703.7,116.5 C713.1,113.1 722.5,103.1 731.9,104.2 C741.2,105.2 755.3,119.6 760.0,122.7" fill="none" stroke="#22C55E" stroke-width="2" opacity=".9"/>
+  <polyline points="563.0,95.0 591.1,99.1 619.3,103.2 647.4,125.9 675.6,121.8 703.7,113.5 731.9,101.2 760.0,119.7" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 5" opacity=".6"/>
+  <circle cx="754.0" cy="119.7" r="5" fill="#fff"/><circle cx="754.0" cy="119.7" r="11" fill="none" stroke="#fff" opacity=".35" class="hero-pulse"/>
 </svg>
 <div class="hero-cap">ridge line = your last 28 nights of HRV</div>
   <div class="hero-copy">
     <span class="badge"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg> Weekly physiology</span>
-    <h1>Dec 07 — Dec 13, 2026</h1>
+    <h1>Dec 14 — Dec 20, 2026</h1>
     <div class="subtle">10 weeks of history &bull; Garmin Connect</div>
     <a class="status-pill" id="status-pill" href="#illness" style="color:#0aac23">
       <span id="status-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><span class="lbl">Illness watch:&nbsp;<span id="status-label">Clear</span></span>
@@ -171,68 +175,68 @@
   </div>
 </header>
 <div class="wrap">
-  <div class="headline"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg><span>Your numbers are in — dig into the dashboard for the full picture.</span></div>
+  <div class="headline"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg><span>You unleashed a massive training rebound with 532 weekly intensity minutes while driving your resting heart rate down to an elite 46.0 bpm.</span></div>
 
   <div class="rings">
 <div class="ring">
-  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Sleep score 60">
+  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Sleep score 63">
     <circle cx="60" cy="60" r="52" fill="none" stroke="#1C1C1C" stroke-width="9"/>
     <circle cx="60" cy="60" r="52" fill="none" stroke="#3B82F6" stroke-width="9" stroke-linecap="round"
-            stroke-dasharray="196.4 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
+            stroke-dasharray="207.1 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
     <foreignObject x="0" y="0" width="120" height="120">
       <div xmlns="http://www.w3.org/1999/xhtml" class="ring-in">
         <span class="ring-ico" style="color:#3B82F6"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span>
-        <span class="ring-val">60<small></small></span>
+        <span class="ring-val">63<small></small></span>
       </div>
     </foreignObject>
   </svg>
   <div class="ring-label">Sleep score</div>
-  <div class="ring-sub">your normal 62</div>
+  <div class="ring-sub">your normal 61</div>
 </div>
 <div class="ring">
-  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="HRV 81ms">
+  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="HRV 89ms">
     <circle cx="60" cy="60" r="52" fill="none" stroke="#1C1C1C" stroke-width="9"/>
     <circle cx="60" cy="60" r="52" fill="none" stroke="#22C55E" stroke-width="9" stroke-linecap="round"
-            stroke-dasharray="253.2 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
+            stroke-dasharray="280.7 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
     <foreignObject x="0" y="0" width="120" height="120">
       <div xmlns="http://www.w3.org/1999/xhtml" class="ring-in">
         <span class="ring-ico" style="color:#22C55E"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg></span>
-        <span class="ring-val">81<small>ms</small></span>
+        <span class="ring-val">89<small>ms</small></span>
       </div>
     </foreignObject>
   </svg>
   <div class="ring-label">HRV</div>
-  <div class="ring-sub">your normal 84</div>
+  <div class="ring-sub">your normal 83</div>
 </div>
 <div class="ring">
-  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Body Battery 66">
+  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Body Battery 88">
     <circle cx="60" cy="60" r="52" fill="none" stroke="#1C1C1C" stroke-width="9"/>
     <circle cx="60" cy="60" r="52" fill="none" stroke="#06B6D4" stroke-width="9" stroke-linecap="round"
-            stroke-dasharray="216.6 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
+            stroke-dasharray="287.5 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
     <foreignObject x="0" y="0" width="120" height="120">
       <div xmlns="http://www.w3.org/1999/xhtml" class="ring-in">
         <span class="ring-ico" style="color:#06B6D4"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg></span>
-        <span class="ring-val">66<small></small></span>
+        <span class="ring-val">88<small></small></span>
       </div>
     </foreignObject>
   </svg>
   <div class="ring-label">Body Battery</div>
-  <div class="ring-sub">your normal 78</div>
+  <div class="ring-sub">your normal 75</div>
 </div>
 <div class="ring">
-  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Intensity 81min">
+  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Intensity 532min">
     <circle cx="60" cy="60" r="52" fill="none" stroke="#1C1C1C" stroke-width="9"/>
     <circle cx="60" cy="60" r="52" fill="none" stroke="#F97316" stroke-width="9" stroke-linecap="round"
-            stroke-dasharray="45.6 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
+            stroke-dasharray="301.0 326.7" transform="rotate(-90 60 60)" class="ring-arc"/>
     <foreignObject x="0" y="0" width="120" height="120">
       <div xmlns="http://www.w3.org/1999/xhtml" class="ring-in">
         <span class="ring-ico" style="color:#F97316"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg></span>
-        <span class="ring-val">81<small>min</small></span>
+        <span class="ring-val">532<small>min</small></span>
       </div>
     </foreignObject>
   </svg>
   <div class="ring-label">Intensity</div>
-  <div class="ring-sub">your usual 464</div>
+  <div class="ring-sub">your usual 462</div>
 </div>
   </div>
 
@@ -247,119 +251,120 @@
   <div class="tab-panel active" id="tab-week">
     <div class="section-label"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></svg> What's off — compared with your own last 6 weeks</div>
     <div class="focus-grid">
+      <div class="focus"><div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></div><div><h4>Nothing unusual this week</h4><div class="nums">Every tracked metric is within your normal range.</div></div></div>
       <div class="focus">
-        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></div>
+        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></div>
         <div><h4>Resting HR</h4>
-          <div class="nums">50 bpm vs your 48 bpm</div>
-          <span class="chip" style="color:#f18a59"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg> Off for you</span></div>
+          <div class="nums">46 bpm vs your 49 bpm</div>
+          <span class="chip" style="color:#0aac23"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg> Better than usual</span></div>
       </div>
       <div class="focus">
-        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /></svg></div>
-        <div><h4>Steps</h4>
-          <div class="nums">2,696 / day vs your 6,969</div>
-          <span class="chip" style="color:#f18a59"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg> Off for you</span></div>
+        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg></div>
+        <div><h4>HRV</h4>
+          <div class="nums">89 ms vs your 83 ms</div>
+          <span class="chip" style="color:#0aac23"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg> Better than usual</span></div>
       </div>
       <div class="focus">
-        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg></div>
+        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg></div>
         <div><h4>Body Battery peak</h4>
-          <div class="nums">66 vs your 78</div>
-          <span class="chip" style="color:#f18a59"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg> Off for you</span></div>
+          <div class="nums">88 vs your 75</div>
+          <span class="chip" style="color:#0aac23"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg> Better than usual</span></div>
       </div>
       <div class="focus">
-        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></div>
-        <div><h4>Stress</h4>
-          <div class="nums">34 vs your 30</div>
-          <span class="chip" style="color:#f18a59"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f18a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg> Off for you</span></div>
+        <div class="badge-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></div>
+        <div><h4>Sleep duration</h4>
+          <div class="nums">6.7h vs your 6.2h</div>
+          <span class="chip" style="color:#0aac23"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg> Better than usual</span></div>
       </div>
     </div>
     <div class="section-label"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg> What's shaping your sleep</div>
     <div class="drivers">
-      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg><div><b>Short nights</b><span>Averaging 6.6h; 2 of 7 nights under 6h.</span></div></div>
-      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><div><b>Broken sleep</b><span>~47 min awake per night; 3 nights over an hour.</span></div></div>
-      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><div><b>Low REM</b><span>REM ~7% of sleep (Garmin's range is 21–31%). REM is concentrated in the last hours of the night, so short nights cut it first.</span></div></div>
-      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v3" /> <path d="M17 15.5v1.7l1 .625" /> <path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /> <path d="M3 9h9.873" /> <path d="M8 2v3" /> <circle cx="17" cy="17" r="5" /></svg><div><b>Irregular bedtime</b><span>Bedtimes varied by 3h07 across the week.</span></div></div>
+      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg><div><b>Short nights</b><span>Averaging 6.7h; 2 of 7 nights under 6h.</span></div></div>
+      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><div><b>Broken sleep</b><span>~52 min awake per night; 3 nights over an hour.</span></div></div>
+      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><div><b>Low REM</b><span>REM ~12% of sleep (Garmin's range is 21–31%). REM is concentrated in the last hours of the night, so short nights cut it first.</span></div></div>
+      <div class="driver"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v3" /> <path d="M17 15.5v1.7l1 .625" /> <path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /> <path d="M3 9h9.873" /> <path d="M8 2v3" /> <circle cx="17" cy="17" r="5" /></svg><div><b>Irregular bedtime</b><span>Bedtimes varied by 3h06 across the week.</span></div></div>
     </div>
     <div class="section-label"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg> Biometrics — tap a card for the coaching read</div>
     <div class="card-grid">
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#3B82F6;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg> Sleep Score</div>
-        <div class="metric-value">60.1<small> /100</small></div>
-        <span class="metric-delta" style="color:#EF4444;">▼ 0.9 vs last week</span>
-        <div class="metric-detail">Sleep data compiled successfully. Review your sleep score and HRV trend on the dashboard.</div>
+        <div class="metric-value">63.4<small> /100</small></div>
+        <span class="metric-delta" style="color:#22C55E;">▲ 1.5 vs last week</span>
+        <div class="metric-detail">Irregular bedtimes swinging across 3h06 and short nights compressed your REM sleep down to 0h 45m; lock in a non-negotiable lights-out time tonight to secure at least 7 full hours.</div>
       </div>
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#22C55E;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg> HRV</div>
-        <div class="metric-value">80.9<small> ms</small></div>
-        <span class="metric-delta" style="color:#EF4444;">▼ 0.5 vs last week</span>
-        <div class="metric-detail">Resting HR and HRV pulled successfully. Check the Trends tab for your trajectory.</div>
+        <div class="metric-value">88.7<small> ms</small></div>
+        <span class="metric-delta" style="color:#22C55E;">▲ 11.6 vs last week</span>
+        <div class="metric-detail">Your cardiovascular engine operated at peak form with resting HR dropping to 46.0 bpm and overnight HRV climbing to 88.7 ms in BALANCED status. Harness this elevated recovery capacity to attack your high-priority sessions with full confidence.</div>
       </div>
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#EF4444;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg> Resting HR</div>
-        <div class="metric-value">50.0<small> bpm</small></div>
-        <span class="metric-delta" style="color:#EF4444;">▲ 1.7 vs last week</span>
-        <div class="metric-detail">Resting HR and HRV pulled successfully. Check the Trends tab for your trajectory.</div>
+        <div class="metric-value">46.0<small> bpm</small></div>
+        <span class="metric-delta" style="color:#22C55E;">▼ 2.6 vs last week</span>
+        <div class="metric-detail">Your cardiovascular engine operated at peak form with resting HR dropping to 46.0 bpm and overnight HRV climbing to 88.7 ms in BALANCED status. Harness this elevated recovery capacity to attack your high-priority sessions with full confidence.</div>
       </div>
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#F59E0B;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg> Stress</div>
-        <div class="metric-value">33.9<small> /100</small></div>
-        <span class="metric-delta" style="color:#EF4444;">▲ 3.2 vs last week</span>
-        <div class="metric-detail">Stress and Body Battery data compiled. Review your recovery cycles on the dashboard.</div>
+        <div class="metric-value">29.4<small> /100</small></div>
+        <span class="metric-delta" style="color:#22C55E;">▼ 0.2 vs last week</span>
+        <div class="metric-detail">Average stress stayed low at 29.4 while Body Battery crested at 88.0 and drained down to 13.6 during your heaviest training days. Cut evening screen exposure 45 minutes before bed so your battery reliably recharges near 90 every morning.</div>
       </div>
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#A78BFA;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /></svg> Steps/day</div>
-        <div class="metric-value">2,696<small>/day</small></div>
-        <span class="metric-delta" style="color:#EF4444;">▼ 3864.6 vs last week</span>
-        <div class="metric-detail">Steps and intensity minutes compiled. Review your activity load on the dashboard.</div>
+        <div class="metric-value">6,350<small>/day</small></div>
+        <span class="metric-delta" style="color:#22C55E;">▲ 3833.0 vs last week</span>
+        <div class="metric-detail">You exploded to 532 weekly intensity minutes and stacked 44,449 total steps across four strength sessions and a 10.12 km run. Maintain this momentum but pace your mid-week volume to avoid overload spikes.</div>
       </div>
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#F97316;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg> Intensity Minutes</div>
-        <div class="metric-value">81<small> min</small></div>
-        <span class="metric-delta" style="color:#EF4444;">▼ 510 vs last week</span>
-        <div class="metric-detail">Steps and intensity minutes compiled. Review your activity load on the dashboard.</div>
+        <div class="metric-value">532<small> min</small></div>
+        <span class="metric-delta" style="color:#22C55E;">▲ 451 vs last week</span>
+        <div class="metric-detail">You exploded to 532 weekly intensity minutes and stacked 44,449 total steps across four strength sessions and a 10.12 km run. Maintain this momentum but pace your mid-week volume to avoid overload spikes.</div>
       </div>
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#06B6D4;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg> Body Battery High</div>
-        <div class="metric-value">66.3<small></small></div>
-        <span class="metric-delta" style="color:#EF4444;">▼ 15.9 vs last week</span>
-        <div class="metric-detail">Stress and Body Battery data compiled. Review your recovery cycles on the dashboard.</div>
+        <div class="metric-value">88.0<small></small></div>
+        <span class="metric-delta" style="color:#22C55E;">▲ 13.9 vs last week</span>
+        <div class="metric-detail">Average stress stayed low at 29.4 while Body Battery crested at 88.0 and drained down to 13.6 during your heaviest training days. Cut evening screen exposure 45 minutes before bed so your battery reliably recharges near 90 every morning.</div>
       </div>
       <div class="metric-card">
         <span class="chevron"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
         <div class="metric-label" style="color:#06B6D4;"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg> Body Battery Low</div>
-        <div class="metric-value">14.4<small></small></div>
-        <span class="metric-delta" style="color:#EF4444;">▼ 3.6 vs last week</span>
-        <div class="metric-detail">Stress and Body Battery data compiled. Review your recovery cycles on the dashboard.</div>
+        <div class="metric-value">13.6<small></small></div>
+        <span class="metric-delta" style="color:#EF4444;">▼ 2.1 vs last week</span>
+        <div class="metric-detail">Average stress stayed low at 29.4 while Body Battery crested at 88.0 and drained down to 13.6 during your heaviest training days. Cut evening screen exposure 45 minutes before bed so your battery reliably recharges near 90 every morning.</div>
       </div>
     </div>
     <div class="coach-box">
       <svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>
-      <div><div class="kicker">Coach takeaway</div><p>"The data's solid — now go act on it."</p></div>
+      <div><div class="kicker">Coach takeaway</div><p>"You handled a massive jump in training volume without blinking—now dial in your sleep schedule and build this engine into an unstoppable force!"</p></div>
     </div>
     <div class="section-label"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg> Top actions this week</div>
     <ul class="actions">
-      <li><span class="num">1</span><span>Review your Trends tab and pick one metric to focus on this week.</span></li>
-      <li><span class="num">2</span><span>Prioritize consistent sleep and wake times.</span></li>
-      <li><span class="num">3</span><span>Schedule at least one full recovery day.</span></li>
+      <li><span class="num">1</span><span>Anchor your sleep schedule to eliminate the 3h06 bedtime variance and restore REM sleep above 0h 45m.</span></li>
+      <li><span class="num">2</span><span>Hold your weekly intensity minutes near the predicted 472.5 to consolidate this week's 532-minute breakthrough.</span></li>
+      <li><span class="num">3</span><span>Preserve your 46.0 bpm resting HR baseline by taking a full mobility and recovery day after heavy lifting.</span></li>
     </ul>
   </div>
 
   <div class="tab-panel" id="tab-illness">
     <div class="watch-card" id="watch-card" style="--lvl:#0aac23">
       <div class="big"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></div>
-      <div><h3>Clear</h3><div class="meta">Night of 2026-12-13 &middot; score 0.0</div><ul><li>HRV 97 ms vs your normal 81 ms (+16)</li><li>Resting HR 47 bpm vs normal 49 (-2)</li></ul></div>
+      <div><h3>Clear</h3><div class="meta">Night of 2026-12-20 &middot; score 0.0</div><ul><li>HRV 85 ms vs your normal 84 ms (+1)</li><li>Resting HR 46 bpm vs normal 48 (-2)</li></ul></div>
     </div>
     <div class="section-label"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg> Last 28 nights — tap a day</div>
     <div class="strip-wrap">
-      <div class="strip"><button class="strip-cell" style="background:#0aac23" data-date="2026-11-16" data-level="Clear" data-score="1.0" aria-label="2026-11-16: Clear, score 1.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-17" data-level="Clear" data-score="0.9" aria-label="2026-11-17: Clear, score 0.9"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-18" data-level="Clear" data-score="2.9" aria-label="2026-11-18: Clear, score 2.9"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-19" data-level="Clear" data-score="2.9" aria-label="2026-11-19: Clear, score 2.9"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-20" data-level="Clear" data-score="2.9" aria-label="2026-11-20: Clear, score 2.9"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-21" data-level="Clear" data-score="1.1" aria-label="2026-11-21: Clear, score 1.1"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-22" data-level="Clear" data-score="0.1" aria-label="2026-11-22: Clear, score 0.1"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-23" data-level="Clear" data-score="0.0" aria-label="2026-11-23: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-24" data-level="Clear" data-score="0.0" aria-label="2026-11-24: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-25" data-level="Clear" data-score="0.3" aria-label="2026-11-25: Clear, score 0.3"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-26" data-level="Clear" data-score="0.3" aria-label="2026-11-26: Clear, score 0.3"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-27" data-level="Clear" data-score="0.5" aria-label="2026-11-27: Clear, score 0.5"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-28" data-level="Clear" data-score="0.4" aria-label="2026-11-28: Clear, score 0.4"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-29" data-level="Clear" data-score="0.0" aria-label="2026-11-29: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-30" data-level="Clear" data-score="0.7" aria-label="2026-11-30: Clear, score 0.7"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-01" data-level="Clear" data-score="1.6" aria-label="2026-12-01: Clear, score 1.6"></button><button class="strip-cell" style="background:#f18a59" data-date="2026-12-02" data-level="Early warning" data-score="4.4" aria-label="2026-12-02: Early warning, score 4.4"></button><button class="strip-cell" style="background:#f18a59" data-date="2026-12-03" data-level="Early warning" data-score="4.2" aria-label="2026-12-03: Early warning, score 4.2"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-04" data-level="Clear" data-score="2.7" aria-label="2026-12-04: Clear, score 2.7"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-05" data-level="Clear" data-score="0.8" aria-label="2026-12-05: Clear, score 0.8"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-06" data-level="Clear" data-score="0.0" aria-label="2026-12-06: Clear, score 0.0"></button><button class="strip-cell" style="background:#dc3c3d" data-date="2026-12-07" data-level="Strong signal" data-score="5.9" aria-label="2026-12-07: Strong signal, score 5.9"></button><button class="strip-cell" style="background:#dc3c3d" data-date="2026-12-08" data-level="Strong signal" data-score="8.5" aria-label="2026-12-08: Strong signal, score 8.5"></button><button class="strip-cell" style="background:#dc3c3d" data-date="2026-12-09" data-level="Strong signal" data-score="8.9" aria-label="2026-12-09: Strong signal, score 8.9"></button><button class="strip-cell" style="background:#f18a59" data-date="2026-12-10" data-level="Early warning" data-score="5.6" aria-label="2026-12-10: Early warning, score 5.6"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-11" data-level="Clear" data-score="1.0" aria-label="2026-12-11: Clear, score 1.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-12" data-level="Clear" data-score="0.0" aria-label="2026-12-12: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-13" data-level="Clear" data-score="0.0" aria-label="2026-12-13: Clear, score 0.0"></button></div>
-      <div class="strip-axis"><span>11-16</span><span>12-13</span></div>
-      <div class="legend"><span><i style="background:#0aac23"></i>Clear</span><span><i style="background:#fbb315"></i>Watch</span><span><i style="background:#f18a59"></i>Early warning</span><span><i style="background:#dc3c3d"></i>Strong signal</span><span><i style="background:#474747"></i>No data</span></div>
+      <div class="strip"><button class="strip-cell" style="background:#0aac23" data-date="2026-11-23" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-11-23: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-24" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-11-24: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-25" data-level="Clear" data-score="0.3" data-note="" aria-label="2026-11-25: Clear, score 0.3"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-26" data-level="Clear" data-score="0.3" data-note="" aria-label="2026-11-26: Clear, score 0.3"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-27" data-level="Clear" data-score="0.5" data-note="" aria-label="2026-11-27: Clear, score 0.5"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-28" data-level="Clear" data-score="0.4" data-note="" aria-label="2026-11-28: Clear, score 0.4"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-29" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-11-29: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-11-30" data-level="Clear" data-score="0.7" data-note="" aria-label="2026-11-30: Clear, score 0.7"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-01" data-level="Clear" data-score="1.6" data-note="" aria-label="2026-12-01: Clear, score 1.6"></button><button class="strip-cell" style="background:#f18a59" data-date="2026-12-02" data-level="Early warning" data-score="4.4" data-note="" aria-label="2026-12-02: Early warning, score 4.4"></button><button class="strip-cell" style="background:#f18a59" data-date="2026-12-03" data-level="Early warning" data-score="4.2" data-note="" aria-label="2026-12-03: Early warning, score 4.2"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-04" data-level="Clear" data-score="2.7" data-note="" aria-label="2026-12-04: Clear, score 2.7"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-05" data-level="Clear" data-score="0.8" data-note="" aria-label="2026-12-05: Clear, score 0.8"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-06" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-06: Clear, score 0.0"></button><button class="strip-cell" style="background:#dc3c3d" data-date="2026-12-07" data-level="Strong signal" data-score="5.9" data-note="" aria-label="2026-12-07: Strong signal, score 5.9"></button><button class="strip-cell" style="background:#dc3c3d" data-date="2026-12-08" data-level="Strong signal" data-score="8.5" data-note="" aria-label="2026-12-08: Strong signal, score 8.5"></button><button class="strip-cell" style="background:#dc3c3d" data-date="2026-12-09" data-level="Strong signal" data-score="8.9" data-note="" aria-label="2026-12-09: Strong signal, score 8.9"></button><button class="strip-cell" style="background:#f18a59" data-date="2026-12-10" data-level="Early warning" data-score="5.6" data-note="" aria-label="2026-12-10: Early warning, score 5.6"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-11" data-level="Clear" data-score="1.0" data-note="" aria-label="2026-12-11: Clear, score 1.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-12" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-12: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-13" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-13: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-14" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-14: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-15" data-level="Clear" data-score="0.0" data-note="Fine · Cough · gut: Not sure" aria-label="2026-12-15: Clear, score 0.0, you said: Fine · Cough · gut: Not sure"><span class="ci-dot"></span></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-16" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-16: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-17" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-17: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-18" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-18: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-19" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-19: Clear, score 0.0"></button><button class="strip-cell" style="background:#0aac23" data-date="2026-12-20" data-level="Clear" data-score="0.0" data-note="" aria-label="2026-12-20: Clear, score 0.0"></button></div>
+      <div class="strip-axis"><span>11-23</span><span>12-20</span></div>
+      <div class="legend"><span><i style="background:#0aac23"></i>Clear</span><span><i style="background:#fbb315"></i>Watch</span><span><i style="background:#f18a59"></i>Early warning</span><span><i style="background:#dc3c3d"></i>Strong signal</span><span><i style="background:#474747"></i>No data</span><span><i style="background:#444;position:relative"><span class="ci-dot" style="bottom:2px"></span></i>You checked in</span></div>
       <div class="tip"></div>
     </div>
     <div class="how">
@@ -370,8 +375,13 @@
       <b>What it has learned.</b> Fitted to 1 illness episode(s) (2026-12-03 to 2026-12-11) and
       3 "not illness" labels. The early-warning line sits halfway between your weakest real warning
       (score 4.44) and the strongest day you said wasn't illness (3.77),
-      and re-fits every time you log an event.
-      <br><a class="cta" href="https://github.com/Neshmwaniki/garmin-weekly-report/actions/workflows/log-health-event.yml" target="_blank" rel="noopener"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg> Log what a flag was</a>
+      and re-fits every time you log an event.<br><br>
+      <b>Check-ins teach it.</b> After a flag you'll get a 30-second, 5-tap survey that morning and the next two. Your answers
+      become labels automatically: symptoms → illness; otherwise your gut call (fighting something off, training, stress, a bad night).
+      Check in on a rough morning even without a flag &mdash; illnesses the watch missed are the most useful labels of all.
+      1 check-in(s) in the last 28 days.
+      <div class="cta-row"><a class="cta primary" href="checkin.html"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg> Check in now</a>
+      <a class="cta" href="https://github.com/Neshmwaniki/garmin-weekly-report/actions/workflows/log-health-event.yml" target="_blank" rel="noopener">Log manually</a></div>
     </div>
   </div>
 
@@ -394,41 +404,41 @@
   <div class="tab-panel" id="tab-predictions">
     <div class="coach-box">
       <svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>
-      <div><div class="kicker">Next week outlook</div><p>"Keep logging weeks — predictions sharpen as more history builds up."</p></div>
+      <div><div class="kicker">Next week outlook</div><p>"Projections show your resting HR sharpening to 45.7 bpm and overnight HRV holding strong at 88.8 ms as intensity minutes settle toward 472.5. Keep your movement steady to outpace the predicted 5,480.2 daily step average."</p></div>
     </div>
     <div class="section-label"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg> Projected vs. this week</div>
     <div class="predict-grid">
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">Sleep Score</div>
-        <div class="predict-arrow" style="color:#22C55E;">60.1 → 60.1 →</div>
+        <div class="predict-arrow" style="color:#EF4444;">63.4 → 63.2 ▼</div>
       </div>
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">HRV</div>
-        <div class="predict-arrow" style="color:#EF4444;">80.9 → 80.4 ▼</div>
+        <div class="predict-arrow" style="color:#22C55E;">88.7 → 88.8 ▲</div>
       </div>
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">Resting HR</div>
-        <div class="predict-arrow" style="color:#EF4444;">50.0 → 50.2 ▲</div>
+        <div class="predict-arrow" style="color:#22C55E;">46.0 → 45.7 ▼</div>
       </div>
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">Stress</div>
-        <div class="predict-arrow" style="color:#EF4444;">33.9 → 34.1 ▲</div>
+        <div class="predict-arrow" style="color:#22C55E;">29.4 → 29.2 ▼</div>
       </div>
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">Steps/day</div>
-        <div class="predict-arrow" style="color:#EF4444;">2695.9 → 2012.4 ▼</div>
+        <div class="predict-arrow" style="color:#EF4444;">6349.9 → 5480.2 ▼</div>
       </div>
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">Intensity Minutes</div>
-        <div class="predict-arrow" style="color:#EF4444;">81 → 34.1 ▼</div>
+        <div class="predict-arrow" style="color:#EF4444;">532 → 472.5 ▼</div>
       </div>
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">Body Battery High</div>
-        <div class="predict-arrow" style="color:#EF4444;">66.3 → 65.8 ▼</div>
+        <div class="predict-arrow" style="color:#22C55E;">88.0 → 88.8 ▲</div>
       </div>
       <div class="predict-card">
         <div class="metric-label" style="color:#888;font-size:10px;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;">Body Battery Low</div>
-        <div class="predict-arrow" style="color:#22C55E;">14.4 → 14.4 →</div>
+        <div class="predict-arrow" style="color:#22C55E;">13.6 → 13.6 →</div>
       </div>
     </div>
   </div>
@@ -438,9 +448,15 @@
     <table class="workouts">
       <thead><tr><th>Workout</th><th>Distance</th><th>Duration</th><th>Avg HR</th><th>Calories</th></tr></thead>
       <tbody>
-      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg></span><span>Strength<br><small style="color:#666;font-family:monospace;">Fri 11</small></span></div></td><td>—</td><td>46.6 min</td><td>108.0 bpm</td><td>247.0</td></tr>
-      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span><span>Cardio<br><small style="color:#666;font-family:monospace;">Fri 11</small></span></div></td><td>—</td><td>9.0 min</td><td>116.0 bpm</td><td>63.0</td></tr>
-      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg></span><span>Strength<br><small style="color:#666;font-family:monospace;">Thu 10</small></span></div></td><td>—</td><td>55.0 min</td><td>95.0 bpm</td><td>223.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg></span><span>Strength<br><small style="color:#666;font-family:monospace;">Sat 19</small></span></div></td><td>—</td><td>151.3 min</td><td>105.0 bpm</td><td>715.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></svg></span><span>Pool Swim<br><small style="color:#666;font-family:monospace;">Fri 18</small></span></div></td><td>0.68 km</td><td>43.6 min</td><td>93.0 bpm</td><td>189.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg></span><span>Strength<br><small style="color:#666;font-family:monospace;">Thu 17</small></span></div></td><td>—</td><td>99.9 min</td><td>108.0 bpm</td><td>493.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg></span><span>Strength<br><small style="color:#666;font-family:monospace;">Wed 16</small></span></div></td><td>—</td><td>68.9 min</td><td>119.0 bpm</td><td>426.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span><span>Cardio<br><small style="color:#666;font-family:monospace;">Wed 16</small></span></div></td><td>—</td><td>5.4 min</td><td>128.0 bpm</td><td>48.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6" /> <path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21" /> <path d="M5 6s3.5 2 7 2 7-2 7-2" /> <circle cx="12" cy="4" r="1" fill="currentColor" /></svg></span><span>Machakos Walking<br><small style="color:#666;font-family:monospace;">Wed 16</small></span></div></td><td>0.8 km</td><td>11.6 min</td><td>113.0 bpm</td><td>80.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /></svg></span><span>Machakos Running<br><small style="color:#666;font-family:monospace;">Wed 16</small></span></div></td><td>10.12 km</td><td>57.4 min</td><td>142.0 bpm</td><td>655.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg></span><span>Strength<br><small style="color:#666;font-family:monospace;">Tue 15</small></span></div></td><td>—</td><td>84.3 min</td><td>125.0 bpm</td><td>567.0</td></tr>
+      <tr><td><div class="wk-name"><span class="wk-ico"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span><span>Cardio<br><small style="color:#666;font-family:monospace;">Tue 15</small></span></div></td><td>—</td><td>8.8 min</td><td>136.0 bpm</td><td>89.0</td></tr>
       </tbody>
     </table>
   </div>
@@ -452,7 +468,7 @@
 
   <div class="footer">
     Garmin Connect &bull; Numbers computed in code; narrative by Gemini &bull; Illness watch is pattern detection, not medical advice &bull;
-    Generated 2026-12-13 &bull; Icons: Lucide (ISC)
+    Generated 2026-12-20 &bull; Icons: Lucide (ISC)
   </div>
 </div>
 
@@ -480,9 +496,10 @@
       const show = () => {
         const d = new Date(c.dataset.date + 'T00:00:00');
         tip.innerHTML = '<b>' + d.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'}) + '</b><br>' +
-                        c.dataset.level + ' &middot; score ' + c.dataset.score;
+                        c.dataset.level + ' &middot; score ' + c.dataset.score +
+                        (c.dataset.note ? '<br><span style="color:#9CA3AF">You said: ' + c.dataset.note + '</span>' : '');
         const r = c.getBoundingClientRect(), p = root.getBoundingClientRect();
-        tip.style.left = (r.left - p.left + r.width / 2) + 'px'; tip.style.top = (r.top - p.top) + 'px'; tip.style.opacity = 1;
+        tip.style.left = Math.min(Math.max(r.left - p.left + r.width / 2, 124), p.width - 124) + 'px'; tip.style.top = (r.top - p.top) + 'px'; tip.style.opacity = 1;
       };
       c.addEventListener('mouseenter', show); c.addEventListener('focus', show); c.addEventListener('click', show);
       c.addEventListener('mouseleave', () => tip.style.opacity = 0); c.addEventListener('blur', () => tip.style.opacity = 0);
@@ -492,7 +509,7 @@
 
   // ---- live Illness Watch: the daily check refreshes data/latest_signal.json ----
   const LEVELS = {"CLEAR": {"label": "Clear", "color": "#0aac23", "svg": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0aac23\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" /></svg>", "svg_big": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0aac23\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" /></svg>"}, "WATCH": {"label": "Watch", "color": "#fbb315", "svg": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fbb315\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "svg_big": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fbb315\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>"}, "AMBER": {"label": "Early warning", "color": "#f18a59", "svg": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f18a59\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" /></svg>", "svg_big": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f18a59\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" /></svg>"}, "RED": {"label": "Strong signal", "color": "#dc3c3d", "svg": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#dc3c3d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\" /></svg>", "svg_big": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#dc3c3d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\" /></svg>"}, "NODATA": {"label": "No data", "color": "#474747", "svg": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#474747\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" /></svg>", "svg_big": "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#474747\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" /></svg>"}};
-  const GENERATED = '2026-12-13';
+  const GENERATED = '2026-12-20';
   fetch('data/latest_signal.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(sig => {
     if (!sig || !sig.level || !sig.date || sig.date <= GENERATED) return;
     const lv = LEVELS[sig.level] || LEVELS.NODATA;
@@ -513,7 +530,8 @@
       const strip = document.querySelector('#tab-illness .strip');
       strip.innerHTML = sig.strip.map(s => {
         const l = LEVELS[s.level] || LEVELS.NODATA, sc = s.score == null ? '—' : s.score.toFixed(1);
-        return '<button class="strip-cell" style="background:' + l.color + '" data-date="' + s.date + '" data-level="' + l.label + '" data-score="' + sc + '" aria-label="' + s.date + ': ' + l.label + ', score ' + sc + '"></button>';
+        const note = (s.note || '').replace(/"/g, '&quot;');
+        return '<button class="strip-cell" style="background:' + l.color + '" data-date="' + s.date + '" data-level="' + l.label + '" data-score="' + sc + '" data-note="' + note + '" aria-label="' + s.date + ': ' + l.label + ', score ' + sc + '">' + (note ? '<span class="ci-dot"></span>' : '') + '</button>';
       }).join('');
       const ax = document.querySelector('#tab-illness .strip-axis');
       if (ax) ax.innerHTML = '<span>' + sig.strip[0].date.slice(5) + '</span><span>' + sig.strip[sig.strip.length - 1].date.slice(5) + '</span>';
@@ -522,8 +540,8 @@
   }).catch(() => {});
 
   // ---- CSV download on request ----
-  const DAILY_CSV = "date,weekday,sleep_score,sleep_seconds,deep_seconds,light_seconds,rem_seconds,awake_seconds,avg_overnight_hrv,avg_respiration,avg_sleep_hr,sleep_start_local,steps,resting_hr,avg_stress,max_stress,body_battery_high,body_battery_low,intensity_minutes,hrv_last_night,hrv_weekly_avg,hrv_status\r\n2026-12-07,Mon,49,22380,1740,19620,1020,4200,,15.0,65.0,1796596666000,1399,53,41,93,31,5,0,65,77,LOW\r\n2026-12-08,Tue,38,18240,2280,15180,780,7440,,15.0,65.0,1796682631000,1609,53,52,93,28,5,0,64,75,LOW\r\n2026-12-09,Wed,55,21866,3780,18120,0,1140,,14.0,64.0,1796776323000,1594,54,34,93,33,5,0,63,73,LOW\r\n2026-12-10,Thu,73,20820,3420,14100,3300,660,,12.0,54.0,1796865629000,3178,49,27,90,80,11,29,91,76,LOW\r\n2026-12-11,Fri,77,30120,4320,23400,2400,600,,12.0,53.0,1796940808000,3657,48,25,90,100,26,52,91,76,LOW\r\n2026-12-12,Sat,80,30780,2280,24060,4440,1380,,12.0,51.0,1797028230000,3938,46,24,88,100,35,0,95,77,LOW\r\n2026-12-13,Sun,49,22020,1620,19620,780,4500,,12.0,51.0,1797120259000,3496,47,34,97,92,14,0,97,79,UNBALANCED\r\n";
-  const ACTIVITIES_CSV = "date,type,name,distance_km,duration_min,avg_hr,max_hr,calories\r\n2026-12-11,strength_training,Strength,0.0,46.6,108.0,150.0,247.0\r\n2026-12-11,indoor_cardio,Cardio,0.0,9.0,116.0,152.0,63.0\r\n2026-12-10,strength_training,Strength,0.0,55.0,95.0,168.0,223.0\r\n";
+  const DAILY_CSV = "date,weekday,sleep_score,sleep_seconds,deep_seconds,light_seconds,rem_seconds,awake_seconds,avg_overnight_hrv,avg_respiration,avg_sleep_hr,sleep_start_local,steps,resting_hr,avg_stress,max_stress,body_battery_high,body_battery_low,intensity_minutes,hrv_last_night,hrv_weekly_avg,hrv_status\r\n2026-12-14,Mon,61,22140,2940,16860,2340,4320,,12.0,52.0,1797208203000,6951,43,33,96,86,14,0,95,84,BALANCED\r\n2026-12-15,Tue,65,27540,1680,23580,2280,3900,,12.0,51.0,1797289352000,5715,45,21,90,95,22,123,93,88,BALANCED\r\n2026-12-16,Wed,70,25380,4260,19440,1680,840,,12.0,53.0,1797374005000,15998,47,35,95,92,8,205,82,92,BALANCED\r\n2026-12-17,Thu,61,21360,2160,15120,4080,2880,,12.0,53.0,1797465718000,5528,50,30,93,72,10,71,84,91,BALANCED\r\n2026-12-18,Fri,72,31200,3420,23880,3900,3600,,12.0,52.0,1797546468000,2113,46,23,90,100,25,24,88,90,BALANCED\r\n2026-12-19,Sat,57,25140,4740,18780,1620,3420,,12.0,50.0,1797635620000,5774,45,42,97,100,9,109,94,90,BALANCED\r\n2026-12-20,Sun,58,17100,3480,10260,3360,2760,,13.0,51.0,1797730434000,2370,46,22,86,71,7,0,85,89,BALANCED\r\n";
+  const ACTIVITIES_CSV = "date,type,name,distance_km,duration_min,avg_hr,max_hr,calories\r\n2026-12-19,strength_training,Strength,0.0,151.3,105.0,153.0,715.0\r\n2026-12-18,lap_swimming,Pool Swim,0.68,43.6,93.0,143.0,189.0\r\n2026-12-17,strength_training,Strength,0.0,99.9,108.0,158.0,493.0\r\n2026-12-16,strength_training,Strength,0.0,68.9,119.0,164.0,426.0\r\n2026-12-16,indoor_cardio,Cardio,0.0,5.4,128.0,160.0,48.0\r\n2026-12-16,walking,Machakos Walking,0.8,11.6,113.0,145.0,80.0\r\n2026-12-16,running,Machakos Running,10.12,57.4,142.0,158.0,655.0\r\n2026-12-15,strength_training,Strength,0.0,84.3,125.0,172.0,567.0\r\n2026-12-15,indoor_cardio,Cardio,0.0,8.8,136.0,163.0,89.0\r\n";
   function downloadCSV(filename, content) {
     const blob = new Blob([content], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
@@ -536,8 +554,8 @@
   // ---- trend charts (one measure per chart; hover tooltip on) ----
   Chart.defaults.color = '#888888';
   Chart.defaults.borderColor = '#1C1C1C';
-  const trendLabels = ["Oct 04", "Oct 11", "Oct 18", "Oct 25", "Nov 01", "Nov 08", "Nov 15", "Nov 22", "Nov 29", "Dec 06", "Dec 13"];
-  const trendSeries = {"sleep_score": [60.9, 59.7, 63.4, 65.7, 66.6, 55.1, 65.9, 67.4, 57.4, 61.0, 60.1], "overnight_hrv": [89.3, 87.0, 91.7, 87.3, 85.1, 82.7, 84.4, 83.0, 84.9, 81.4, 80.9], "resting_hr": [46.4, 46.9, 46.0, 46.9, 43.9, 48.3, 48.7, 48.7, 47.6, 48.3, 50.0], "avg_stress": [22.4, 26.0, 24.6, 32.0, 28.4, 32.3, 29.9, 31.7, 28.9, 30.7, 33.9], "steps": [12420.0, 10521.1, 9168.3, 14691.0, 4410.3, 6946.4, 7404.0, 8287.1, 8146.7, 6560.5, 2695.9], "weekly_intensity_minutes": [800, 626, 510, 896, 96, 396, 597, 578, 528, 591, 81], "body_battery_high": [88.1, 86.9, 86.7, 75.1, 79.3, 70.1, 80.3, 79.1, 74.4, 82.2, 66.3], "body_battery_low": [24.4, 19.4, 23.1, 15.3, 17.0, 13.7, 19.4, 13.3, 14.6, 18.0, 14.4]};
+  const trendLabels = ["Oct 18", "Oct 25", "Nov 01", "Nov 08", "Nov 15", "Nov 22", "Nov 29", "Dec 06", "Dec 13", "Dec 14", "Dec 20"];
+  const trendSeries = {"sleep_score": [63.4, 65.7, 66.6, 55.1, 65.9, 67.4, 57.4, 61.0, 60.1, 61.9, 63.4], "overnight_hrv": [91.7, 87.3, 85.1, 82.7, 84.4, 83.0, 84.9, 81.4, 80.9, 77.1, 88.7], "resting_hr": [46.0, 46.9, 43.9, 48.3, 48.7, 48.7, 47.6, 48.3, 50.0, 48.6, 46.0], "avg_stress": [24.6, 32.0, 28.4, 32.3, 29.9, 31.7, 28.9, 30.7, 33.9, 29.6, 29.4], "steps": [9168.3, 14691.0, 4410.3, 6946.4, 7404.0, 8287.1, 8146.7, 6560.5, 2695.9, 2516.9, 6349.9], "weekly_intensity_minutes": [510, 896, 96, 396, 597, 578, 528, 591, 81, 81, 532], "body_battery_high": [86.7, 75.1, 79.3, 70.1, 80.3, 79.1, 74.4, 82.2, 66.3, 74.1, 88.0], "body_battery_low": [23.1, 15.3, 17.0, 13.7, 19.4, 13.3, 14.6, 18.0, 14.4, 15.7, 13.6]};
   const chartSpecs = [
     { id: 'chart-sleep', key: 'sleep_score', label: 'Sleep Score', color: '#3B82F6' },
     { id: 'chart-hrv', key: 'overnight_hrv', label: 'HRV (ms)', color: '#22C55E' },
