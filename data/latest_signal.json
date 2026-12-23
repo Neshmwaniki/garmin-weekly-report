@@ -1,47 +1,41 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "level": "CLEAR",
- "score": 0.39,
+ "score": 0.08,
  "components": {
-  "hrv": 0.02,
-  "rhr": 0.52
+  "hrv": 0.0,
+  "rhr": 0.11
  },
  "contrib": {
   "hrv": 0.0,
-  "rhr": 0.39
+  "rhr": 0.08
  },
  "detail": {
   "hrv": {
-   "today": 84,
-   "baseline": 83.8,
-   "sd": 9.3,
-   "z3": 0.02,
+   "today": 85,
+   "baseline": 84.0,
+   "sd": 9.4,
+   "z3": 0.0,
    "n": 26
   },
   "rhr": {
-   "today": 50,
-   "baseline": 48.2,
-   "sd": 2.6,
-   "z3": 0.52,
+   "today": 47,
+   "baseline": 48.0,
+   "sd": 2.7,
+   "z3": 0.11,
    "n": 26
   }
  },
  "low_nights": 0,
- "load_48h": 87,
- "usual_load_48h": 123,
+ "load_48h": 166,
+ "usual_load_48h": 120,
  "heavy_load": false,
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "explain": [
-  "HRV 84 ms vs your normal 84 ms (+0)",
-  "Resting HR 50 bpm vs normal 48 (+2)"
+  "HRV 85 ms vs your normal 84 ms (+1)",
+  "Resting HR 47 bpm vs normal 48 (-1)"
  ],
  "strip": [
-  {
-   "date": "2026-11-25",
-   "level": "CLEAR",
-   "score": 0.29,
-   "note": ""
-  },
   {
    "date": "2026-11-26",
    "level": "CLEAR",
@@ -202,6 +196,12 @@
    "date": "2026-12-22",
    "level": "CLEAR",
    "score": 0.39,
+   "note": ""
+  },
+  {
+   "date": "2026-12-23",
+   "level": "CLEAR",
+   "score": 0.08,
    "note": ""
   }
  ],
