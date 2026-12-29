@@ -1,12 +1,12 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "level": "CLEAR",
  "score": 0.0,
  "components": {
-  "hrv": 0.09,
-  "rhr": -0.02,
-  "resp": -0.16,
-  "shr": -0.4
+  "hrv": 0.13,
+  "rhr": 0.0,
+  "resp": -0.36,
+  "shr": -0.2
  },
  "contrib": {
   "hrv": 0.0,
@@ -16,52 +16,46 @@
  },
  "detail": {
   "hrv": {
-   "today": 85,
-   "baseline": 83.9,
-   "sd": 9.4,
-   "z3": 0.09,
+   "today": 86,
+   "baseline": 84.4,
+   "sd": 9.7,
+   "z3": 0.13,
    "n": 26
   },
   "rhr": {
    "today": 48,
-   "baseline": 48.1,
+   "baseline": 48,
    "sd": 2.6,
-   "z3": -0.02,
+   "z3": 0.0,
    "n": 26
   },
   "resp": {
    "today": 12.0,
    "baseline": 12.5,
    "sd": 1.0,
-   "z3": -0.16,
-   "n": 18
+   "z3": -0.36,
+   "n": 19
   },
   "shr": {
-   "today": 52.0,
-   "baseline": 54.5,
+   "today": 53.0,
+   "baseline": 54.3,
    "sd": 4.7,
-   "z3": -0.4,
-   "n": 18
+   "z3": -0.2,
+   "n": 19
   }
  },
  "low_nights": 0,
  "load_48h": 0,
- "usual_load_48h": 109,
+ "usual_load_48h": 120,
  "heavy_load": false,
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "explain": [
-  "HRV 85 ms vs your normal 84 ms (+1)",
-  "Resting HR 48 bpm vs normal 48 (-0)",
+  "HRV 86 ms vs your normal 84 ms (+2)",
+  "Resting HR 48 bpm vs normal 48 (+0)",
   "Breathing rate asleep 12/min vs normal 12.5",
-  "Sleeping HR 52 bpm vs normal 54"
+  "Sleeping HR 53 bpm vs normal 54"
  ],
  "strip": [
-  {
-   "date": "2026-12-01",
-   "level": "CLEAR",
-   "score": 1.64,
-   "note": ""
-  },
   {
    "date": "2026-12-02",
    "level": "AMBER",
@@ -220,6 +214,12 @@
   },
   {
    "date": "2026-12-28",
+   "level": "CLEAR",
+   "score": 0.0,
+   "note": ""
+  },
+  {
+   "date": "2026-12-29",
    "level": "CLEAR",
    "score": 0.0,
    "note": ""
