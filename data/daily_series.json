@@ -3183,7 +3183,24 @@
   "sleep_s": 22800,
   "sleep_score": 61,
   "sleep_start_local": 1798496763000,
-  "steps": 19654,
-  "stress": 34
+  "steps": 23280,
+  "stress": 40
+ },
+ "2026-12-30": {
+  "awake_s": 5760,
+  "bb_high": 61,
+  "deep_s": 720,
+  "hrv": 88,
+  "hrv_status": "BALANCED",
+  "intensity": 0,
+  "rem_s": 1080,
+  "resp": 12.0,
+  "rhr": 49,
+  "sleep_hr": 54.0,
+  "sleep_s": 16500,
+  "sleep_score": 42,
+  "sleep_start_local": 1798595949000,
+  "steps": 2152,
+  "stress": 22
  }
 }
