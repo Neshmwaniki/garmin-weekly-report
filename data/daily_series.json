@@ -3219,5 +3219,13 @@
   "sleep_start_local": 1798678030000,
   "steps": 2854,
   "stress": 24
+ },
+ "2027-01-01": {
+  "bb_high": 90,
+  "hrv_status": "BALANCED",
+  "intensity": 80,
+  "rhr": 47,
+  "steps": 8348,
+  "stress": 12
  }
 }

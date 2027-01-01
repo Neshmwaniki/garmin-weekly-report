@@ -1,68 +1,58 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "level": "CLEAR",
- "score": 0.31,
+ "score": 0.24,
  "components": {
-  "hrv": 0.28,
-  "rhr": 0.41,
-  "resp": -0.5,
-  "shr": -0.05
+  "hrv": 0.34,
+  "rhr": 0.3,
+  "resp": -0.48,
+  "shr": 0.04
  },
  "contrib": {
   "hrv": 0.0,
-  "rhr": 0.31,
+  "rhr": 0.22,
   "resp": 0.0,
-  "shr": 0.0
+  "shr": 0.02
  },
  "detail": {
   "hrv": {
-   "today": 89,
-   "baseline": 84.9,
-   "sd": 9.8,
-   "z3": 0.28,
+   "today": null,
+   "baseline": 85.2,
+   "sd": 9.7,
+   "z3": 0.34,
    "n": 26
   },
   "rhr": {
-   "today": 50,
-   "baseline": 47.9,
+   "today": 47,
+   "baseline": 47.8,
    "sd": 2.7,
-   "z3": 0.41,
+   "z3": 0.3,
    "n": 26
   },
   "resp": {
-   "today": 12.0,
+   "today": null,
    "baseline": 12.5,
-   "sd": 1.0,
-   "z3": -0.5,
-   "n": 21
+   "sd": 0.9,
+   "z3": -0.48,
+   "n": 22
   },
   "shr": {
-   "today": 54.0,
-   "baseline": 53.9,
-   "sd": 4.6,
-   "z3": -0.05,
-   "n": 21
+   "today": null,
+   "baseline": 53.8,
+   "sd": 4.5,
+   "z3": 0.04,
+   "n": 22
   }
  },
  "low_nights": 0,
- "load_48h": 197,
+ "load_48h": 0,
  "usual_load_48h": 95,
- "heavy_load": true,
- "checked": "2026-12-31",
+ "heavy_load": false,
+ "checked": "2027-01-01",
  "explain": [
-  "HRV 89 ms vs your normal 85 ms (+4)",
-  "Resting HR 50 bpm vs normal 48 (+2)",
-  "Breathing rate asleep 12/min vs normal 12.5",
-  "Sleeping HR 54 bpm vs normal 54",
-  "Context: 197 intensity min in the previous 48h (≈2.1× your usual). Hard training can cause a dip like this too; one-night dips after a big day are ignored, so this one has lasted more than a night."
+  "Resting HR 47 bpm vs normal 48 (-1)"
  ],
  "strip": [
-  {
-   "date": "2026-12-04",
-   "level": "CLEAR",
-   "score": 2.73,
-   "note": ""
-  },
   {
    "date": "2026-12-05",
    "level": "CLEAR",
@@ -223,6 +213,12 @@
    "date": "2026-12-31",
    "level": "CLEAR",
    "score": 0.31,
+   "note": ""
+  },
+  {
+   "date": "2027-01-01",
+   "level": "CLEAR",
+   "score": 0.24,
    "note": ""
   }
  ],
