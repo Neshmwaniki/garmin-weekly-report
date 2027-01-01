@@ -1,6 +1,6 @@
 # Garmin Weekly Report → Email
 
-Pulls 7 days of Garmin Connect data every Sunday at 7pm Nairobi time (EAT) and emails it to you as a markdown summary + CSV attachments. Forward the markdown to Claude and ask for a Whoop-style report on what you did well and where to improve.
+Pulls 7 days of Garmin Connect data every Sunday at 4:30pm Nairobi time (EAT) and emails it to you as a markdown summary + CSV attachments. Forward the markdown to Claude and ask for a Whoop-style report on what you did well and where to improve.
 
 ## What's included in the email
 
@@ -37,7 +37,7 @@ In your repo: **Settings → Secrets and variables → Actions → New repositor
 - Go to **Actions** tab → **Garmin Weekly Report** → **Run workflow**. This triggers it manually so you don't have to wait until Sunday.
 - Check your inbox in ~1–2 minutes. Also check the Actions log if anything fails.
 
-After that, it runs automatically every Sunday evening (see "On-time delivery" below for exact-time delivery).
+After that, it runs automatically every Sunday afternoon (see "On-time delivery" below for exact-time delivery).
 
 ## On-time delivery (optional, recommended)
 
@@ -45,7 +45,7 @@ GitHub's own scheduler is best-effort: in Oct–Dec 2026 this workflow's Sunday
 trigger fired anywhere from 2h to 14h late, even though the job itself takes
 about a minute. The workflow now has three off-the-hour backup slots and the
 script skips a week it has already sent, so a late slot can't double-send or
-shift the week. For delivery at 19:00 sharp, have an external scheduler press
+shift the week. For delivery at 16:30 sharp, have an external scheduler press
 the "Run workflow" button for you (manual/API runs start within seconds):
 
 1. GitHub → Settings → Developer settings → Fine-grained tokens → new token,
@@ -53,7 +53,7 @@ the "Run workflow" button for you (manual/API runs start within seconds):
    **Actions: Read and write**. Copy it.
 2. At https://cron-job.org (free) create a job:
    - URL: `https://api.github.com/repos/Neshmwaniki/garmin-weekly-report/actions/workflows/weekly-report.yml/dispatches`
-   - Method: `POST`, schedule: Sundays 19:00, time zone Africa/Nairobi
+   - Method: `POST`, schedule: Sundays 16:30, time zone Africa/Nairobi
    - Headers: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`
    - Body: `{"ref":"main"}`
 3. Use "Test run" once and check the Actions tab.

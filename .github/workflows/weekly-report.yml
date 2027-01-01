@@ -7,11 +7,11 @@ on:
     # are the busiest. So: off-the-hour minutes, plus backup slots. The script
     # reports a fixed Mon–Sun week and skips if that week was already sent, so
     # whichever slot fires first wins and the others are no-ops.
-    # For on-the-dot 19:00 delivery, also point an external scheduler at the
+    # For on-the-dot 16:30 delivery, also point an external scheduler at the
     # workflow_dispatch API (README → "On-time delivery"); these slots then act
     # as the safety net.
-    - cron: "37 16 * * 0"   # Sun 19:37 EAT
-    - cron: "41 19 * * 0"   # Sun 22:41 EAT — backup
+    - cron: "34 13 * * 0"   # Sun 16:34 EAT
+    - cron: "38 16 * * 0"   # Sun 19:38 EAT — backup
     - cron: "17 3 * * 1"    # Mon 06:17 EAT — last resort
   workflow_dispatch:        # Actions tab button, or an external scheduler (see README)
     inputs:
