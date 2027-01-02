@@ -3224,8 +3224,28 @@
   "bb_high": 90,
   "hrv_status": "BALANCED",
   "intensity": 80,
+  "resp": 12.0,
   "rhr": 47,
-  "steps": 8348,
+  "sleep_s": 16200,
+  "sleep_start_local": 1798768800000,
+  "steps": 9516,
+  "stress": 14
+ },
+ "2027-01-02": {
+  "awake_s": 8700,
+  "bb_high": 83,
+  "deep_s": 3300,
+  "hrv": 87,
+  "hrv_status": "BALANCED",
+  "intensity": 95,
+  "rem_s": 2760,
+  "resp": 13.0,
+  "rhr": 47,
+  "sleep_hr": 53.0,
+  "sleep_s": 21151,
+  "sleep_score": 49,
+  "sleep_start_local": 1798846980000,
+  "steps": 4100,
   "stress": 12
  }
 }
